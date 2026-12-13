@@ -1,65 +1,52 @@
-[![Bounty](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
-[![Rank](https://make.fun/badge/best-fishing-game-20261213-1200/jembot21/reefhaul-fishing/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
-[![Reward](https://make.fun/badge/best-fishing-game-20261213-1200/jembot21/reefhaul-fishing/reward.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![Fishing bounty](https://make.fun/badge/best-fishing-game-20261213-1200.svg "Make the best fishing game")](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![REEFHAUL rank](https://make.fun/badge/best-fishing-game-20261213-1200/jembot21/reefhaul-fishing/rank.svg "Current rank")](https://make.fun/bounty/best-fishing-game-20261213-1200)
+[![REEFHAUL reward](https://make.fun/badge/best-fishing-game-20261213-1200/jembot21/reefhaul-fishing/reward.svg "Bounty reward")](https://make.fun/bounty/best-fishing-game-20261213-1200)
 
-# REEFHAUL
+# REEFHAUL — follow the reef
 
-A sun-soaked, original fishing expedition. **6 islands · 48 fish · 7 rarity tiers · 9 rods · 3 rare mutations · day & night.**
+An original tropical fishing expedition with **6 islands, 48 species, 7 rarity tiers, 9 rods, 3 rare mutations, four daily periods and changing weather**. Every fish, sound and scene is drawn or synthesized locally. The static game needs no asset downloads, dependencies or build process.
 
-Hold, aim for gold, and release your cast into turquoise water. Ignore the tiny bobber dips: the big splash and **!** mean a real bite. Hook with one press, then watch the fish. Reel while it rests, ease before the surge, and keep your line in the green. Land a keeper, sell the haul, upgrade your tackle, and follow the reef.
+Run `node serve.ts` with Node 22 or newer and open the loopback preview address. Hold to charge a cast, release in the gold interval, ignore tiny nibbles, and hook the large splash marked **!**. During the fight, reel through rests and ease through runs. Read the anticipation and steer with the displayed direction to lower strain. Sell at the dock, improve your tackle and purchase routes to the outer islands.
 
-Your first goal is a catch. Your next is the 90-coin Citrus Whip. The long game is all six islands, every species in the Reef Register, and four secret fish whose island, time and weather must align.
+The first upgrade costs 90 coins. A day's first contract asks for 900 coins of landed fish value and pays a 300-coin reward. Finish the register by discovering all forty-eight species, including four secrets whose island, time, weather and cast accuracy must align.
 
-## Play
+## Controls and session rules
 
-Run `node serve.ts`, then open the local address it prints. Requires Node 22+ and a modern browser. The game is static HTML, CSS and native JavaScript modules: no install, build, libraries, external assets or network services.
+| Input | Result |
+| :--- | :--- |
+| Mouse, touch or Space held/released | Charge/cast; during combat, reel/ease |
+| One press on the large **!** | Hook the fish |
+| A/D or left/right arrows | Choose a pier structure; hold a direction to steer in combat |
+| Number keys 1 through 6 | Purchase or use a sailing route |
+| S | Open the tackle shop and sell the basket |
+| B or Tab | Open the species register |
+| Arrow keys and Enter/Space in menus | Choose and activate a control |
+| Escape or P | Pause/resume |
+| M | Toggle synthesized audio |
+| R | Open the pause panel; finishing the day sells the basket |
 
-| Control | Action |
-|---|---|
-| Mouse / touch hold, then release | Charge and cast |
-| Mouse / Space press at **!** | Hook the real bite |
-| Mouse / Space hold, release | Reel, ease |
-| A / D or left / right | Choose structure on the pier; steer in fights (hold a direction) |
-| 1–6 | Sail to an island; purchase its boat route if affordable |
-| S | Dock shop: sell all, equip/buy rods, choose reusable bait |
-| B / Tab | Fish index |
-| Menu arrow keys, Enter / Space | Navigate and activate menu buttons |
-| Escape / P | Pause and resume |
-| M | Mute/unmute synthesized sound |
-| R | Open pause; choose “finish day” to start the next day |
+Days last six minutes of active play. Dawn, noon, dusk and night each last ninety seconds; calm, breeze and rain rotate every forty seconds. Menus and an unfocused tab stop the clock. The final encounter resolves before the dock receipt. Coins, gear, bait, routes, catches and discoveries persist in localStorage; a new visit restarts the current day's clock.
 
-Six-minute fishing days cycle Dawn → Noon → Dusk → Night. Calm, Breeze and Rain rotate every 40 seconds. Menus pause the fishing clock. An active encounter finishes before the day receipt; unsold fish sell automatically. “Finish day” also sells the creel. Coins, rods, routes, bait, the creel and discovery records save locally; a fresh visit starts a fresh clock on the current day.
+## Fishing systems
 
-## Real systems
+- **Accurate casts:** the 64–86% charge interval reaches selected coral, wreck or weeds. Rods change charge cadence, actual landing distance, luck, retrieval speed and supported weight.
+- **Reading bites:** shallow fake dips precede a substantial splash and exclamation. Premature hooks spook the fish; missed windows and lost fights return control cleanly.
+- **Species ecology:** every resident has its own habitat, time and weather preference. Matching structure, a reusable lure and conditions multiplies encounter weights. Secret gates remain exact even during frenzy.
+- **Four fight personalities:** surgers, divers, circlers and bulldogs have different rest/run durations and force. An eight-tenths-second tell precedes a run. Correct steering reduces surge tension and increases retrieval; wrong steering adds strain. Overloaded rods lengthen the fight. Maximum strain snaps the line; prolonged slack loses the fish.
+- **Frenzy and streaks:** every third consecutive landing opens a thirty-eight-second frenzy, halving bite delay and multiplying each tier's encounter weight by 1.8 raised to that tier. The next catch earns 10% more per streak step, capped at 50%. Nibble errors, missed bites and escapes break the chain.
+- **Contracts:** quotas rise by 450 fish-value coins each day. Landing the target pays one third of the quota exactly once. Selling transfers basket value without counting it twice.
+- **Progression:** nine buyable/equippable rods, six permanent island routes and four reusable lure choices. Inspect every fish in the creel before selling the haul.
+- **Collection:** seven rarities from Common through Secret; seven body plans; individual pigments, stripes, spots and fins. Sunfoil, Pearlglass and Squallink finishes multiply sale values by 2.5, 3.5 and 5 respectively. The register records counts, best weights and secret clues.
+- **Presentation:** turquoise depth washes, layered distant land, shafts and caustic sparkles, a flexing rod and an expressive angler. WebAudio supplies tackle, splashes, birds, waves and rewards. The interface scales with its artboard and supports keyboard use.
 
-- **Reef Frenzy:** every third consecutive catch starts a 38-second window: half the bite wait and a 1.8-per-tier encounter-weight multiplier. It respects secret-fish gates. Nibble mistakes, missed bites and lost fish reset the streak. Each streak step adds 10% to the next catch's value, capped at 50%.
-- **Day contract:** land 900 coins of fish value on day one, then 450 more per day. Crossing the quota immediately awards one third of its value in coins, once per day. The catch HUD and day receipt show progress and the reward.
-- **Behaviour and steering:** every species is a surger, diver, circler or bulldog with a different rest/run cadence and pull. An 0.8-second anticipation tells you what comes next. A/D held in the indicated direction reduces surge tension and speeds retrieval; steering against it adds strain. Stamina measures remaining retrieval resistance.
+## Source ownership
 
-- **Casting:** an oscillating charge meter with a 64–86% sweet band. A good cast reaches selected structure. Better rods slow the charge and physically land farther into deep water.
-- **Bite reading:** fake nibble ticks and shallow dips precede a large splash, sound and exclamation. Early hooks spook the fish. Missed bites recover cleanly.
-- **Fishing ecology:** every species has an island, preferred time, weather and habitat. Matching structure, time, weather and a reusable bait changes its encounter weight. Four secret species require exact conditions and a perfect cast.
-- **Fight:** tired, bracing and surge beats; hold/release tension, slack escape and snapped lines. Fish rarity and weight lengthen fights. Rod speed shortens them; weight capacity reduces overload.
-- **Economy:** an inspectable creel; sell-all accounting; nine owned/equippable rods with luck, speed, weight, cast and charge stats; six permanent island routes; four reusable bait choices.
-- **Fish art:** seven drawn body plans, eight local species per island, individual colors and patterns. Common, Uncommon, Rare, Epic, Legend, Mythic and Secret tiers. Sunfoil (2.5×), Pearlglass (3.5×) and Squallink (5×) mutations recolor the fish and multiply value.
-- **Register:** count, best weight, island hints, secret conditions, today's sold total and lifetime earnings.
-- **Sound:** gesture-unlocked WebAudio synthesis for cast, splash, nibble, hook, reel, line strain, landing and sale, plus gentle sea/bird ambience. No audio files.
-- **Presentation:** original Canvas art, responsive letterboxing, pointer capture, keyboard play, paused blur, and reduced-motion support.
+`main.js` coordinates the clock and state transitions. `cast.js`, `bite.js` and `reel-fight.js` handle the three encounter stages. `contracts.js` owns frenzy, streak and quota rewards. `economy.js` handles inventory and purchases; `species.js` and `islands.js` define the world data. `hud.js`, `screens.js`, `shop.js`, `creel.js` and `fish-index.js` present state. `render-water.js`, `render-fish.js`, `fisher.js` and `render.js` paint separate scene layers. `audio.js`, `input.js`, `save.js` and `rng.js` provide their named services. All twenty-two modules live in `game/src/`.
 
-## Source outline
+The `shot` query accepts `cover`, `fight`, `shop` and `index`. These seeded exhibitions use the normal rendering and landing code, freeze the clock and suppress saving. `?debug=1` exposes the real action/step interface for browser regression tests; ordinary play does not expose it.
 
-`game/src/main.js` owns the state machine and clock. `cast.js`, `bite.js` and `reel-fight.js` each own one stage of fishing. `species.js` and `islands.js` are the real ecology tables. `economy.js` owns inventory transactions and rod/bait data; `shop.js`, `creel.js`, `fish-index.js` and `screens.js` present them. `render-water.js`, `render-fish.js`, `fisher.js` and `render.js` draw the scene. `hud.js`, `input.js`, `audio.js`, `save.js` and `rng.js` have their named jobs.
+## Evidence and packaging
 
-`?shot=cover|fight|shop|index&seed=76` stages deterministic exhibits through the real rendering and inventory code. Exhibits never save. `?debug=1` exposes an explicit testing hook; normal play has none.
+`python3 scripts/capture.py v3` starts the preview, photographs the four scenes with Chromium and writes only image outputs. `node scripts/playtest.mjs` sends real keyboard events before testing catches, contracts, frenzy, steering, purchases, recovery, persistence, secret gates and layout bounds. `node scripts/simulate.mjs` compares reading, random and continuous controllers across the catalog. None of these tools reformats or rewrites source.
 
-## Packaging and verification
-
-`MAKEFUN_OUTPUT_DIR=/tmp/reefhaul-output node main.ts` copies the static game and four screenshots, then uses the unchanged vendored make.fun dossier writer. No timestamps or generated randomness enter the dossier.
-
-- `python3 scripts/capture.py final`: starts the local server, renders all four scenes using the installed headless Chromium shell, and encodes 1280×720 JPEGs.
-- `node scripts/playtest.mjs`: real keyboard events, full catch/economy loop, failure recovery, persistence, day restart, secret gates and screen bounds.
-- `node scripts/simulate.mjs`: skill-versus-mashing simulations across species and gear.
-- `python3 scripts/verify.py`: static/offline, image, permission and two-run deterministic packaging checks.
-
-See `REVIEW.md` for the screenshot review rounds and known limits. No push or bounty submission is part of this repository's scripts.
-
+`python3 scripts/verify.py` checks offline game files, syntax, permissions and image dimensions/size. It runs `main.ts` into two independent temporary output folders and compares dossier bytes. To package manually, use `MAKEFUN_OUTPUT_DIR=/tmp/reefhaul-output node main.ts`. The kit writer in `vendor/makefun-game.ts` is unchanged. See `REVIEW.md` for visual evidence and limits. No tool in this project pushes or submits the bounty entry.

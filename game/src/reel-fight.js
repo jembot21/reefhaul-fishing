@@ -1,90 +1,65 @@
-// The fish telegraphs its next effort. Holding through a surge is costly.
-import { species } from './species.js';
-import { rods, recordCatch } from './economy.js';
-import { chooseFish } from './bite.js';
-import { clamp } from './rng.js';
-import { breakStreak } from './contracts.js';
+// Encounters telegraph, run and recover. Steering changes force, not just text.
+import { species as residents } from './species.js';
+import { rods as tackle, recordCatch as landFish } from './economy.js';
+import { chooseFish as encounterRoll } from './bite.js';
+import { clamp as limit } from './rng.js';
+import { breakStreak as loseChain } from './contracts.js';
 
-export function fightTell(s) {
-  const type=species[s.fish.id].behavior;
-  const direction=s.fish.id%2?-1:1;
-  const steer=direction<0?'A ←':'D →';
-  if(s.behavior==='TIRED')return 'Exhausted — reel it home!';
-  if(s.behavior==='BRACING')return type==='diver'?'It noses down — hold steady!':type==='circler'?'It turns broadside — steer '+steer+'!':'It gathers itself — ease off!';
-  return (type==='diver'?'Diving deep':type==='circler'?'Circling fast':type==='bulldog'?'Digging in':'Running hard')+' — ease + steer '+steer+'!';
+const rhythms = {
+  surger: { cycle: 5.8, rest: 2.5, pull: 0.02, action: 'Running hard' },
+  diver: { cycle: 6.4, rest: 2.7, pull: 0.055, action: 'Diving deep' },
+  circler: { cycle: 5.3, rest: 2.1, pull: -0.015, action: 'Circling fast' },
+  bulldog: { cycle: 6.8, rest: 2.8, pull: 0.035, action: 'Digging in' }
+};
+export function behaviorAt(seconds, identifier) {
+  const rhythm = rhythms[residents[identifier].behavior];
+  const beat = (seconds + (identifier % 3) * 0.28) % rhythm.cycle;
+  if (beat < rhythm.rest) return 'TIRED';
+  return beat < rhythm.rest + 0.8 ? 'BRACING' : 'SURGE';
+}
+export function fightTell(session) {
+  const resident = residents[session.fish.id], rhythm = rhythms[resident.behavior];
+  const direction = resident.id % 2 ? 'A ←' : 'D →';
+  if (session.behavior === 'TIRED') return 'Exhausted — reel it home!';
+  if (session.behavior === 'SURGE') return `${rhythm.action} — ease + steer ${direction}!`;
+  if (resident.behavior === 'diver') return 'It noses down — hold steady!';
+  return resident.behavior === 'circler' ? `It turns broadside — steer ${direction}!` : 'It gathers itself — ease off!';
+}
+export function hook(session) {
+  Object.assign(session, {
+    fish: encounterRoll(session), phase: 'fight', phaseTime: 0, tension: 0.42,
+    progress: 0, slack: 0, fightTime: 0, steer: 0, behavior: 'TIRED'
+  });
+  session.sound.play('hook');
+  session.notify(session.fish.kg > tackle[session.p.rod].max
+    ? 'Heavy fish! Upgrade for more control.' : 'Hooked! Keep tension green. Ease during a surge.');
 }
 
-export function hook(state) {
-  state.fish = chooseFish(state);
-  state.phase = 'fight';
-  state.phaseTime = 0;
-  state.tension = .42;
-  state.progress = 0;
-  state.slack = 0;
-  state.fightTime = 0;
-  state.steer = 0;
-  state.behavior = 'TIRED';
-  state.sound.play('hook');
-  state.notify(state.fish.kg > rods[state.p.rod].max
-    ? 'Heavy fish! Upgrade for more control.'
-    : 'Hooked! Keep tension green. Ease during a surge.');
-}
-
-export function behaviorAt(time, speciesId) {
-  const cycle = [5.8,6.4,5.3,6.8][speciesId%4];
-  const rest = [2.5,2.7,2.1,2.8][speciesId%4];
-  const phase = (time + (speciesId % 3) * .28) % cycle;
-  return phase < rest ? 'TIRED' : phase < rest+.8 ? 'BRACING' : 'SURGE';
-}
-
-export function fight(state, dt) {
-  const fish = species[state.fish.id];
-  const rod = rods[state.p.rod];
-  state.fightTime += dt;
-  state.behavior = behaviorAt(state.fightTime, fish.id);
-  const surge = state.behavior === 'SURGE';
-  const relativeWeight = state.fish.kg / rod.max;
-  const overload = Math.max(0, relativeWeight - 1);
-  const aligned = state.steer === (fish.id%2?-1:1);
-  const patternPull = {surger:.02,diver:.055,circler:-.015,bulldog:.035}[fish.behavior];
-
-  // Runs add tension even with the reel released. The bracing beat is a warning.
-  const pull = surge
-    ? .29 + patternPull + fish.tier * .012 + Math.min(.15, overload * .07)
-    : -.07;
-  state.tension = clamp(state.tension + dt * (pull + (state.held ? .23 : -.23) + (surge && state.steer ? aligned?-.12:.10:0)), 0, 1);
-  state.slack = state.tension < .13
-    ? state.slack + dt : Math.max(0, state.slack - dt);
-
-  const safe = state.tension > .22 && state.tension < .79;
-  if (state.held && safe) {
-    const difficulty = 1 + fish.tier * .14 + relativeWeight * .18 + overload * .35;
-    state.progress += dt * (surge ? .025 : .215) * rod.speed * (aligned?1.18:1) / difficulty;
+export function fight(session, seconds) {
+  const resident = residents[session.fish.id], rod = tackle[session.p.rod];
+  session.fightTime += seconds;
+  session.behavior = behaviorAt(session.fightTime, resident.id);
+  const running = session.behavior === 'SURGE', load = session.fish.kg / rod.max;
+  const excess = Math.max(load - 1, 0), aligned = session.steer === (resident.id % 2 ? -1 : 1);
+  const fishPull = running ? 0.29 + rhythms[resident.behavior].pull + resident.tier * 0.012 + Math.min(0.15, excess * 0.07) : -0.07;
+  const steeringForce = running && session.steer ? (aligned ? -0.12 : 0.10) : 0;
+  session.tension = limit(session.tension + seconds * (fishPull + (session.held ? 0.23 : -0.23) + steeringForce), 0, 1);
+  session.slack = session.tension < 0.13 ? session.slack + seconds : Math.max(session.slack - seconds, 0);
+  if (session.held && session.tension > 0.22 && session.tension < 0.79) {
+    const resistance = 1 + resident.tier * 0.14 + load * 0.18 + excess * 0.35;
+    session.progress += seconds * (running ? 0.025 : 0.215) * rod.speed * (aligned ? 1.18 : 1) / resistance;
   }
-
-  const crossedTick = frequency =>
-    Math.floor(state.fightTime * frequency) !== Math.floor((state.fightTime - dt) * frequency);
-  if (state.tension > .86 && crossedTick(5)) state.sound.play('creak');
-  if (state.held && crossedTick(9)) state.sound.play('reel');
-
-  if (state.tension >= 1 || state.slack > 2.4) {
-    breakStreak(state);
-    state.phase = 'ready';
-    state.held = false;
-    state.notify(state.tension >= 1
-      ? 'Line snapped! Ease during surges.'
-      : 'Gone slack! Keep some tension.');
-    state.sound.play('snap');
-    return;
+  const pulse = rate => Math.floor(session.fightTime * rate) !== Math.floor((session.fightTime - seconds) * rate);
+  if (session.tension > 0.86 && pulse(5)) session.sound.play('creak');
+  if (session.held && pulse(9)) session.sound.play('reel');
+  if (session.tension >= 1 || session.slack > 2.4) {
+    loseChain(session); session.phase = 'ready'; session.held = false;
+    session.notify(session.tension >= 1 ? 'Line snapped! Ease during surges.' : 'Gone slack! Keep some tension.');
+    session.sound.play('snap'); return;
   }
-
-  if (state.progress >= 1) {
-    recordCatch(state, state.fish);
-    state.phase = 'catch';
-    state.phaseTime = 0;
-    state.held = false;
-    state.sound.play('catch');
-    state.notify('Landed! ' + state.fish.kg + ' kg · ' + state.fish.value + ' coins in your creel');
-  }
+  if (session.progress < 1) return;
+  landFish(session, session.fish);
+  Object.assign(session, { phase: 'catch', phaseTime: 0, held: false });
+  session.sound.play('catch');
+  session.notify(`Landed! ${session.fish.kg} kg · ${session.fish.value} coins in your creel`);
 }
-

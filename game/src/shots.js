@@ -1,56 +1,34 @@
-// Deterministic exhibitions of real rendering and inventory code. Never saved.
-import { initialProgress, recordCatch, sell } from './economy.js';
-import { species } from './species.js';
-export function stage(s,name) {
-  s.shot=name;
-  s.p=initialProgress();
-  s.menu=null;
-  s.elapsed=139;
-  s.phase='catch';
-  s.island=0;
-  s.p.coins=2480;
-  s.p.rod=2;
-  s.p.owned=[0,1,2];
-  s.p.unlocked=[0,1,2];
-  s.p.earned=1860;
-  s.p.lifetime=12480;
-  s.target= {
-    x:815,y:336
-  };
-  s.tension=.65;
-  s.progress=.64;
-  [0,1,2,3,4,5,8,10,11,12,16,17,18,19,20,21,24,25,26,28,32,33,34,35,40,41].forEach((id,i)=>recordCatch(s, {
-    id,kg:+(species[id].min+.73*(species[id].max-species[id].min)).toFixed(2),mutation:0,value:80+i*7
-  }));
-  s.p.creel=s.p.creel.slice(0,5);
-  s.p.caught=6;
-  recordCatch(s, {
-    id:6,kg:5.84,mutation:1,value:529
-  });
-  s.p.coins=2480;
-  s.p.earned=1860;
-  s.p.streak=4;
-  s.p.dayValue=s.p.earned-300+s.p.creel.reduce((sum,f)=>sum+f.value,0);
-  s.p.quotaPaid=true;
-  s.p.contractReward=300;
-  s.p.lifetime=12480;
-  s.p.caught=s.p.creel.length+8;
-  s.frenzyUntil=s.elapsed+27;
-  if(name==='fight') {
-    s.island=3;
-    s.elapsed=295;
-    s.frenzyUntil=0;
-    s.phase='fight';
-    s.fish= {
-      id:30,kg:21.6,mutation:0,value:3200
-    };
-    s.behavior='SURGE';
-    s.tension=.84;
-    s.target= {
-      x:900,y:337
-    };
-  }
-  if(name==='shop')s.menu='shop';
-  if(name==='index')s.menu='index';
-}
+// Fixed exhibitions use the real landing path and explicitly suppress persistence.
+import { initialProgress as freshProgress, recordCatch as registerLanding } from './economy.js';
+import { species as residents } from './species.js';
 
+export function stage(session, sceneName) {
+  Object.assign(session, {
+    shot: sceneName, p: freshProgress(), menu: null, elapsed: 139,
+    phase: 'catch', island: 0, target: { x: 815, y: 336 }, tension: 0.65, progress: 0.64
+  });
+  Object.assign(session.p, { coins: 2480, rod: 2, owned: [0, 1, 2], unlocked: [0, 1, 2], earned: 1860, lifetime: 12480 });
+  const knownResidents = [0, 1, 2, 3, 4, 5, 8, 10, 11, 12, 16, 17, 18, 19, 20, 21, 24, 25, 26, 28, 32, 33, 34, 35, 40, 41];
+  knownResidents.forEach((identifier, ordinal) => {
+    const resident = residents[identifier];
+    registerLanding(session, {
+      id: identifier, kg: Number((resident.min + 0.73 * (resident.max - resident.min)).toFixed(2)),
+      mutation: 0, value: 80 + ordinal * 7
+    });
+  });
+  session.p.creel = session.p.creel.slice(0, 5);
+  registerLanding(session, { id: 6, kg: 5.84, mutation: 1, value: 529 });
+  Object.assign(session.p, {
+    coins: 2480, earned: 1860, streak: 4, quotaPaid: true,
+    contractReward: 300, lifetime: 12480, caught: session.p.creel.length + 8
+  });
+  session.p.dayValue = session.p.earned - 300 + session.p.creel.reduce((sum, entry) => sum + entry.value, 0);
+  session.frenzyUntil = session.elapsed + 27;
+  if (sceneName === 'fight') {
+    Object.assign(session, {
+      island: 3, elapsed: 295, frenzyUntil: 0, phase: 'fight', behavior: 'SURGE',
+      fish: { id: 30, kg: 21.6, mutation: 0, value: 3200 }, tension: 0.84, target: { x: 900, y: 337 }
+    });
+  }
+  if (['shop', 'index'].includes(sceneName)) session.menu = sceneName;
+}

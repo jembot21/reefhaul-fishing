@@ -1,33 +1,26 @@
-export const islands=[
-{
-  name:'Papaya Pier',price:0,floor:0,ceiling:3,sea:'#12b8b4',deep:'#087e9a',sand:'#ffe9ad',rock:'#389c76',feature:'Coral gardens'
-},
-{
-  name:'Mangrove Mews',price:240,floor:0,ceiling:4,sea:'#31bf9c',deep:'#086b76',sand:'#efe0a3',rock:'#327657',feature:'Tangled roots'
-},
-{
-  name:'Copperwreck Cay',price:700,floor:1,ceiling:5,sea:'#13aeb3',deep:'#205d88',sand:'#f9d0a1',rock:'#ab7357',feature:'Sunken hull'
-},
-{
-  name:'Kitebreak Atoll',price:1700,floor:2,ceiling:6,sea:'#51c6cf',deep:'#236b99',sand:'#fff1ca',rock:'#6a9993',feature:'Storm channel'
-},
-{
-  name:'Bloomglass Isle',price:3800,floor:2,ceiling:6,sea:'#56cabc',deep:'#6662a5',sand:'#fbd5c6',rock:'#a26a9e',feature:'Violet coral'
-},
-{
-  name:'Caldera Crown',price:8000,floor:3,ceiling:6,sea:'#1dbdb9',deep:'#214e79',sand:'#e7c7a1',rock:'#53617c',feature:'Volcanic shelf'
-}
-].map((i,n)=>( {
-  ...i,species:Array.from( {
-    length:8
-  },(_,j)=>n*8+j)
+// Travel prices and ecology limits belong to destinations, not the shop renderer.
+const destinationRows = [
+  ['Papaya Pier', 0, 0, 3, '#12b8b4', '#087e9a', '#ffe9ad', '#389c76', 'Coral gardens'],
+  ['Mangrove Mews', 240, 0, 4, '#31bf9c', '#086b76', '#efe0a3', '#327657', 'Tangled roots'],
+  ['Copperwreck Cay', 700, 1, 5, '#13aeb3', '#205d88', '#f9d0a1', '#ab7357', 'Sunken hull'],
+  ['Kitebreak Atoll', 1700, 2, 6, '#51c6cf', '#236b99', '#fff1ca', '#6a9993', 'Storm channel'],
+  ['Bloomglass Isle', 3800, 2, 6, '#56cabc', '#6662a5', '#fbd5c6', '#a26a9e', 'Violet coral'],
+  ['Caldera Crown', 8000, 3, 6, '#1dbdb9', '#214e79', '#e7c7a1', '#53617c', 'Volcanic shelf']
+];
+export const islands = destinationRows.map(([name, price, floor, ceiling, sea, deep, sand, rock, feature], destination) => ({
+  name, price, floor, ceiling, sea, deep, sand, rock, feature,
+  species: Array.from({ length: 8 }, (_, localIndex) => destination * 8 + localIndex)
 }));
-export const habitats=[ {
-  name:'Coral head',x:600,y:415
-}, {
-  name:'Wreck',x:855,y:350
-}, {
-  name:'Weed bed',x:1100,y:430
-}];
-export const dayTime=t=>['Dawn','Noon','Dusk','Night'][Math.min(3,Math.floor(t/90))];
-export const weatherAt=(t,day)=>['Calm','Breeze','Rain'][Math.floor(t/40+day-1)%3];
+export const habitats = [
+  { x: 600, y: 415, name: 'Coral head' },
+  { x: 855, y: 350, name: 'Wreck' },
+  { x: 1100, y: 430, name: 'Weed bed' }
+];
+export function dayTime(seconds) {
+  const periods = ['Dawn', 'Noon', 'Dusk', 'Night'];
+  return periods[Math.min(3, Math.floor(seconds / 90))];
+}
+export function weatherAt(seconds, dayNumber) {
+  const phases = ['Calm', 'Breeze', 'Rain'];
+  return phases[Math.floor(seconds / 40 + dayNumber - 1) % phases.length];
+}

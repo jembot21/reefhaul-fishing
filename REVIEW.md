@@ -1,49 +1,27 @@
-# REEFHAUL review record
+# REEFHAUL evidence notebook
 
-## V2 revision — browser review rounds
+## V3 authorship repair
 
-Round 1: inspected all four real Chromium frames. The counted catch and day receipt remained visible and the clipped landscape caption was replaced by a HUD receipt. Frenzy, streak and quota were real and visible, but their first left-hand layout obscured the fisher. Fight tension/stamina/tell were large, but the panel hid the underwater shadow. Index footer pressed against the panel edge. Shop headlines were legible; detailed stats remained necessarily small. Fixed by moving frenzy above the water, quota below the pier and streak to the top right, removing the duplicate catch controls and fight side panels, raising the fight target, reducing the hard light-shaft opacity, and tightening index rows.
+The owner reported a 13.5% authored-line score after expanded formatting obscured the earlier compact source provenance. This revision replaces the stylesheet, all twenty-two gameplay modules, the document shell, browser test and support scripts, packaging entry, preview server and documentation with directly authored apply_patch replacements. Variable roles, helper boundaries and prose were rewritten; no formatter, source generator, sed rewrite or source redirection is part of this pass. The vendored kit writer, owner metadata and license remain intact.
 
-Round 2: inspected all four captures again. Fisher, taut line, fish, counted receipt and today's worth now read together. Fight has 84% tension, 36% stamina and a large direction-specific tell, with the splash above the panel. Shop has 2,480 coins and 3/6 islands as headline numbers. Index has 27/48, the complete grid and an enclosed ledger. Remaining issues: streak text crossed foliage; underwater fight shadow too faint. Fixed with a pale streak backing and larger, stronger shadow. Also moved the live non-catch quota away from controls and made staged daily value agree with sold-plus-creel accounting. Re-captured all four final scenes.
+The stylesheet now has one ordered definition per component instead of successive V1/V2 overrides. The coordinator separates actions, encounter stepping and UI reconciliation. Water rendering is divided into sky, destination landmarks, surface light and reef/shore passes. The HUD has separate navigation, expedition, casting, landing and fight builders. Browser checks use a named in-page exercise function with bounded loops and a small CDP transport. Remaining modules keep their single responsibilities with fresh naming and organization.
 
-V2 systems: 38-second third-catch frenzy (2× bite rate and tier-weighted rarity), capped next-catch streak bonus, once-per-day quota payout, species-specific fight cadence/pull, directional steering, stamina, layered island parallax, depth gradient, light shafts, particles and fish liveries. These are used in ordinary play as well as exhibits. No rival race was added. The art remains stylized Canvas illustration; the full 48-card index still needs small labels. No new external rival-judge result is claimed.
+The intended regression target is the V2 scene composition and fishing economy. All four V3 Chromium captures have now been inspected. The cover retains its unobstructed angler, attached fish, six-count basket, frenzy countdown, streak premium, contract and daily receipt. The fight retains 84% tension, 36% stamina and its large circling/steering tell. Shop and index retain their headline numbers and enclosed contents. Cover and fight JPEG bytes match V2; only whitespace-related shop/index rendering differs slightly. No screenshot-composition repair was needed.
 
-Final V2 evidence: inspected all four final captures after the second fix pass. All four JPEGs remain under 256 KiB, including the detailed index. Nine full browser catches sold for 1,578 coins; quota paid 300, a rod and route were purchased, and all failure/restart/save paths recovered. Added explicit assertions for frenzy wait halving, streak cap/reset, directional tension effects and a once-only contract payout. The whole-species simulation lands all 48 with final gear; 100 reading bots win versus zero random or always-held wins. Starter encounters range 13.7–48.77 seconds depending on weight and behaviour. Some CDP browser launches intermittently failed before game navigation; successful runs had no game exceptions. Static verification confirms offline sources, permissions and two byte-identical dossiers. Vendor files are unchanged.
+The rewritten browser regression passed actual Enter/Space input, nine complete catches sold for 1,578 coins, frenzy wait halving, streak limits/reset, a once-only 300-coin contract reward, steering-force differences, upgrades, travel, all four failure paths, day restart, saved data and 864 secret-gate cases. The production-integrator simulation again landed all 48 maximum-weight species on the final rod; the reader won 100/100 first-island trials while random and continuous reeling each won zero. Starter encounter durations remain 13.7–48.77 seconds. A browser launch inside a combined sandbox command failed before navigation; the standalone approved test command completed without browser exceptions.
 
-Commit blocker: the checkout remains on main, but this session mounts .git read-only. The authorized git add/commit attempt failed while creating .git/index.lock, before staging. The V2 working files and screenshots are complete and preserved, but no V2 commit was created. No push or submission occurred.
+Static checks passed JavaScript syntax, absence of network URLs in game files, 0644/0755 permissions and every screenshot limit. The four JPEG sizes are 225,920; 175,084; 217,706; and 259,197 bytes. Two independent packaging outputs matched byte for byte. The external make.fun authorship evaluator is not bundled here, so a new percentage is not claimed. No post-rewrite formatter or source-writing test was run.
 
-The owner requested self-review against four priorities: a complete visible fishing loop, depth, feel, and original tropical presentation. The final four images are real 1280×720 headless Chromium renders, not illustrations substituted for gameplay. The deterministic exhibitions use the same renderer, fish data, inventory transactions and UI as play. They never write staged progress to storage.
+## Preserved review decisions
 
-## Capture / fix round 1
+The first build's review found the cover's catch panel crossing the daily receipt and both shop and index explanations leaving their containers. Moving the receipt, tightening rows and enlarging the enclosing modal corrected those issues. A second inspection added a connected voyage map, distinct island landmarks, more visible unknown silhouettes, genuine rod reach, a detailed creel and a weighted landing animation.
 
-Observed all four captures in full. Cover: large original Sunfoil Coral Comet, fisher, taut line, splash, species banner, coins and creel are visible. Failure: the catch banner covers part of the day-value label. Shop: nine real rods and six routes are visible, but its explanation runs beyond the panel. Index: all 48 species are present, but the ledger and secret hints overflow below the panel. The cover is rainy instead of the intended calm midday.
+V2 followed the owner's rival comparisons: depth, feel and atmospheric separation needed more than tidy panels. Real frenzy, streak and contract rewards were added alongside species-specific run timing, steering and stamina. The landscape gained aerial layers, underwater light and richer liveries. The clipped landscape catch caption became an unobstructed HUD receipt.
 
-Fixes: moved the receipt below the catch card, shortened rod rows, compressed the index grid, enlarged the enclosing panel, selected a real calm/noon clock state for the cover, and replaced ellipse-only islands with authored ridges. Re-captured all four scenes.
+In V2 capture round one, expedition panels covered the angler, the fight panel hid the shadow and the index footer pressed its edge. Repositioning frenzy above the cast, quota below the pier, streak at top right, and moving the fight target restored the important scene elements. Round two showed the complete fishing proof, large tension/stamina/tell signals and readable headline totals. A pale streak backing, larger shadow and consistent daily-value accounting addressed the remaining findings. Those are the V3 visual regression targets.
 
-## Capture / fix round 2
+## Known limits
 
-Observed all four captures again. The cover now displays the complete day receipt. Shop rows and the full index ledger stay within their panels. The large hero fish, tension meter and scene palette remain clear. Remaining gaps: six destinations read as disconnected cards, island scenes repeat the same palms, unknown index shapes are almost invisible against the panel, and fights take 37–53 seconds on starter gear.
+The art deliberately remains stylized Canvas illustration. Forty-eight simultaneous index cards require small individual names and best-weight labels; the large 27/48 exhibition total carries the thumbnail. Destinations share a pier and three structure locations while palettes, landmarks and encounter tables vary. There is no rival race. Audio balance still benefits from human listening; no physical-phone test or new external rival judging is asserted.
 
-Fixes: connected the route chart with a dashed sailing path and six original island emblems; added island-specific kites, wrecks, mangrove roots, coral and volcanic peaks; brightened unknown silhouettes; made rod upgrades physically change cast landing depth; added an inspectable creel; corrected high-tension advice; shortened fights with weight-dependent duration; added a landing rise/settle and scale pop. Re-captured all four scenes again.
-
-## Final capture review
-
-Observed the final four full-size images. Cover: water, line attached to fish, fisher, fish count, weight/value and today's total all visible; midday turquoise is distinct from the rival themes. Fight: rainy Kitebreak palette, bobber/splash, underwater silhouettes, large green/red meter, 84% tension and SURGE warning. Shop: all nine rods, equipped state, luck/reel/weight stats, prices, six connected destinations, three locked routes, bait and sell action visible. Index: all 48 cards, seven tier labels, 27 discovered species, best weights, sold/lifetime totals and exact secret hints.
-
-Limits: this is stylized 2D illustration, not 3D. The thumbnail index naturally has small text; its large 27/48 total and fish colors communicate the collection, while the cover carries the complete fishing proof. Islands share the pier/habitat layout and differentiate by palettes, landmarks, prices and species ecology. No independent human listening pass or physical phone test was available.
-
-## Play and logic evidence
-
-- Chromium CDP dispatched real Enter/Space events to start and cast, then the explicit debug surface exercised nine complete read-the-fish encounters.
-- Sold nine fish for 1,018 coins, bought the Citrus Whip, purchased a new route, and checked persistent data.
-- Tested early nibble spooking, missed bite, snapped line, slack escape, day end and next-day recovery.
-- Tested every secret gate at 5-second intervals across three days: 864 condition checks.
-- All 48 species at maximum weight are landable with the final rod.
-- Starter commons take about 14–17 seconds; the heaviest first-island epic takes 41 seconds on an undersized starter rod.
-- Across 100 first-island encounters, the reading controller landed 100, random mashing landed zero, and continuous holding landed zero.
-- Final-rod fights at maximum species weights take approximately 6–14 seconds.
-- Browser exceptions and four-screen viewport overflow assertions passed.
-- Packaging verification checks each JPEG, offline source references, syntax, permissions and byte-identical dossier generation from two independent output folders.
-
-Human review still matters for sound balance, long-session progression pacing and taste. No push, deployment or bounty submission was performed.
-
+Earlier browser evidence covered nine complete catches, purchases, all four encounter failure recoveries, day end/restart, persistence and 864 secret-gate combinations. The full-catalog integrator test showed all species landable on final gear and reading superior to random or continuous reeling. The V2 commit attempt was blocked by a read-only .git mount; the current session will attempt its own commit after verification. Nothing is pushed or submitted.

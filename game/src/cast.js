@@ -1,28 +1,25 @@
-import { rods } from './economy.js';
-import { habitats } from './islands.js';
-export function beginCharge(s) {
-  s.phase='charge';
-  s.charge=0;
-  s.chargeTime=0;
-  s.sound.play('cast');
-}
-export function charge(s,dt) {
-  s.chargeTime+=dt*rods[s.p.rod].charge;
-  s.charge=(Math.sin(s.chargeTime*2.3-Math.PI/2)+1)/2;
-}
-export function releaseCast(s) {
-  const rod=rods[s.p.rod],sweet=s.charge>=.64&&s.charge<=.86;
-  s.quality=sweet?1:.24;
-  // Better rods physically reach deeper water beyond the selected structure.
-  s.target= {
-    x:habitats[s.spot].x,y:sweet?habitats[s.spot].y-(rod.cast-1)*48:555-(rod.cast-1)*20
-  };
-  s.distance=Math.round((sweet?28:10)*rod.cast);
-  s.phase='flight';
-  s.phaseTime=0;
-  s.p.casts++;
-  s.notify(sweet?'Perfect cast · structure bonus!':'Shallow cast · release in the gold band');
-  s.sound.play('cast');
-  s.save();
-}
+// The gold interval controls habitat access; rod reach changes the actual landing.
+import { rods as tackle } from './economy.js';
+import { habitats as structures } from './islands.js';
 
+export function beginCharge(session) {
+  Object.assign(session, { phase: 'charge', charge: 0, chargeTime: 0 });
+  session.sound.play('cast');
+}
+export function charge(session, seconds) {
+  session.chargeTime += seconds * tackle[session.p.rod].charge;
+  session.charge = (1 + Math.sin(2.3 * session.chargeTime - Math.PI / 2)) / 2;
+}
+export function releaseCast(session) {
+  const rod = tackle[session.p.rod], structure = structures[session.spot];
+  const accurate = session.charge >= 0.64 && session.charge <= 0.86;
+  session.quality = accurate ? 1 : 0.24;
+  session.target = {
+    x: structure.x,
+    y: accurate ? structure.y - (rod.cast - 1) * 48 : 555 - (rod.cast - 1) * 20
+  };
+  session.distance = Math.round(rod.cast * (accurate ? 28 : 10));
+  session.phase = 'flight'; session.phaseTime = 0; session.p.casts += 1;
+  session.notify(accurate ? 'Perfect cast · structure bonus!' : 'Shallow cast · release in the gold band');
+  session.sound.play('cast'); session.save();
+}

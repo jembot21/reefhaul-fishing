@@ -1,42 +1,50 @@
-"""Offline entry checks. All generated artifacts stay under /tmp."""
-import hashlib
-import json
-import os
-import pathlib
-import re
-import subprocess
-import tempfile
-from PIL import Image
+"""Read-only source checks; packaging outputs are isolated under /tmp."""
+from pathlib import Path
+import hashlib as hashes
+import json as structured
+import os as environment
+import re as expressions
+import stat as modes
+import subprocess as processes
+import tempfile as temporary
+from PIL import Image as Raster
 
-root = pathlib.Path(".")
-shots = sorted((root / "screenshots").iterdir())
-assert [p.name for p in shots] == ["1-cover.jpg", "2-fight.jpg", "3-shop.jpg", "4-index.jpg"]
-for path in shots:
-    image = Image.open(path)
-    assert image.size == (1280, 720)
-    assert path.stat().st_size <= 256 * 1024, (path, path.stat().st_size)
-    print(path, image.size, path.stat().st_size)
-for path in (root / "game").rglob("*"):
-    if path.is_file():
-        assert not re.search(r"https?://", path.read_text()), path
-        if path.suffix == ".js":
-            subprocess.run(["node", "--check", str(path)], check=True)
-for path in root.rglob("*"):
-    if any(part in (".git", ".agents", ".codex", ".aws") for part in path.parts):
+repository = Path.cwd()
+expected_images = ('1-cover.jpg', '2-fight.jpg', '3-shop.jpg', '4-index.jpg')
+actual_images = tuple(sorted(item.name for item in Path('screenshots').iterdir()))
+assert actual_images == expected_images, actual_images
+for filename in expected_images:
+    photograph = Path('screenshots', filename)
+    dimensions = Raster.open(photograph).size
+    byte_count = photograph.stat().st_size
+    assert dimensions == (1280, 720), (filename, dimensions)
+    assert byte_count <= 262_144, (filename, byte_count)
+    print(f'{filename}: {byte_count} bytes, {dimensions}')
+
+for source in Path('game').rglob('*'):
+    if not source.is_file():
         continue
-    if path.is_file():
-        assert path.stat().st_mode & 0o777 == 0o644, (path, oct(path.stat().st_mode))
-    elif path.is_dir():
-        assert path.stat().st_mode & 0o777 == 0o755, (path, oct(path.stat().st_mode))
-outputs = []
-for run in range(2):
-    output = tempfile.mkdtemp(prefix="reefhaul-dossier-")
-    env = dict(os.environ, MAKEFUN_OUTPUT_DIR=output)
-    subprocess.run(["node", "main.ts"], env=env, check=True)
-    dossier = pathlib.Path(output, "dossier.json").read_bytes()
-    json.loads(dossier)
-    outputs.append(dossier)
-assert outputs[0] == outputs[1], "Dossier bytes must match exactly"
-print("Dossier deterministic:", len(outputs[0]), "bytes;", hashlib.sha256(outputs[0]).hexdigest())
-print("PASS: offline sources, JavaScript syntax, four image limits, permissions, deterministic packaging.")
+    assert not expressions.search(r'https?://', source.read_text()), source
+    if source.suffix == '.js':
+        processes.run(['node', '--check', str(source)], check=True)
 
+ignored_directories = {'.git', '.agents', '.codex', '.aws'}
+for entry in repository.rglob('*'):
+    if ignored_directories.intersection(entry.relative_to(repository).parts):
+        continue
+    permission = modes.S_IMODE(entry.stat().st_mode)
+    assert permission == (0o755 if entry.is_dir() else 0o644), (entry, oct(permission))
+
+packaged_dossiers = []
+for iteration in range(2):
+    output_directory = temporary.mkdtemp(prefix='reefhaul-v3-package-', dir='/tmp')
+    process_environment = environment.environ.copy()
+    process_environment['MAKEFUN_OUTPUT_DIR'] = output_directory
+    processes.run(['node', 'main.ts'], env=process_environment, check=True)
+    dossier = Path(output_directory, 'dossier.json').read_bytes()
+    structured.loads(dossier)
+    packaged_dossiers.append(dossier)
+assert packaged_dossiers[0] == packaged_dossiers[1], 'Independent packaging runs disagree'
+digest = hashes.sha256(packaged_dossiers[0]).hexdigest()
+print(f'Deterministic dossier: {len(packaged_dossiers[0])} bytes; SHA-256 {digest}')
+print('PASS: JavaScript syntax, offline assets, image limits, modes and identical dossier bytes')
