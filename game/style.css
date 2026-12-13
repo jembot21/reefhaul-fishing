@@ -1,0 +1,698 @@
+* {
+  box-sizing:border-box
+}
+html,body {
+  margin:0;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#082e40;
+  color:#fff5db;
+  font-family:Trebuchet MS,Arial,sans-serif
+}
+main {
+  position:absolute;
+  width:1280px;
+  height:720px;
+  transform-origin:top left;
+  overflow:hidden
+}
+canvas,#ui {
+  position:absolute;
+  inset:0;
+  width:1280px;
+  height:720px
+}
+#ui {
+  pointer-events:none
+}
+button {
+  font:inherit;
+  color:inherit;
+  border:0;
+  cursor:pointer;
+  pointer-events:auto;
+  background:#174e5b;
+  border-radius:10px;
+  padding:12px 17px;
+  font-weight:800;
+  transition:background .12s
+}
+button:hover,button:focus-visible {
+  background:#327989;
+  outline:3px solid #ffd77a;
+  outline-offset:2px
+}
+button.gold {
+  color:#173f4a;
+  background:#ffd572
+}
+button.gold:hover {
+  background:#ffeba7
+}
+button:disabled {
+  opacity:.55;
+  cursor:default
+}
+.panel {
+  background:#083c4bf5;
+  border:2px solid #76cdc56b;
+  border-radius:18px;
+  box-shadow:0 7px 0 #07313c55
+}
+h1,h2,h3,p {
+  margin:0
+}
+h1 {
+  font-size:66px;
+  letter-spacing:-3px;
+  font-weight:1000;
+  font-style:italic
+}
+h2 {
+  font-size:34px;
+  letter-spacing:-1px
+}
+h3 {
+  font-size:23px
+}
+.eyebrow {
+  font-size:13px;
+  letter-spacing:2px;
+  font-weight:800;
+  color:#a4e5d4
+}
+.muted {
+  color:#a7cfcd
+}
+.tiny {
+  font-size:12px
+}
+.gold-text {
+  color:#ffda7f
+}
+.topbar {
+  position:absolute;
+  left:26px;
+  right:26px;
+  top:22px;
+  height:78px;
+  display:flex;
+  gap:12px;
+  align-items:center
+}
+.brand {
+  font-size:35px;
+  font-weight:1000;
+  font-style:italic;
+  letter-spacing:-2px;
+  margin-right:10px;
+  text-shadow:2px 4px #07515c
+}
+.location {
+  padding:10px 19px;
+  min-width:298px
+}
+.location strong {
+  display:block;
+  font-size:23px
+}
+.location small {
+  font-size:14px;
+  color:#b1e6d8
+}
+.stat {
+  padding:10px 18px;
+  min-width:112px
+}
+.stat b {
+  display:block;
+  font-size:29px;
+  line-height:31px
+}
+.stat small {
+  font-size:11px;
+  letter-spacing:1.6px;
+  color:#b1e6d8
+}
+.top-actions {
+  margin-left:auto;
+  display:flex;
+  gap:8px
+}
+.top-actions button {
+  padding:12px
+}
+.rodhud {
+  position:absolute;
+  left:27px;
+  top:116px;
+  padding:14px 18px;
+  min-width:260px
+}
+.rodhud strong {
+  display:block;
+  font-size:21px
+}
+.rodhud small {
+  display:block;
+  color:#aedbd4;
+  margin-top:5px;
+  font-size:13px
+}
+.bottom {
+  position:absolute;
+  bottom:25px;
+  left:27px;
+  right:27px;
+  display:flex;
+  align-items:end;
+  gap:16px
+}
+.controls {
+  padding:17px 20px;
+  min-width:365px
+}
+.controls strong {
+  font-size:24px;
+  display:block
+}
+.controls p {
+  font-size:15px;
+  margin-top:5px;
+  color:#b7dfd4
+}
+.keys {
+  display:flex;
+  gap:7px;
+  margin-top:12px
+}
+.keys button {
+  font-size:13px;
+  padding:9px 12px
+}
+.ledger {
+  margin-left:auto;
+  padding:13px 20px;
+  min-width:280px
+}
+.ledger strong {
+  font-size:25px;
+  display:block;
+  margin-top:5px
+}
+.ledger p {
+  font-size:13px;
+  color:#b5dcd4;
+  margin-top:4px
+}
+.catchcard {
+  position:absolute;
+  right:36px;
+  top:480px;
+  width:460px;
+  padding:17px 22px;
+  border-color:#f3d187;
+  background:#093e4af5
+}
+.catchcard h2 {
+  font-size:33px;
+  line-height:1.05;
+  margin:7px 0
+}
+.catchcard .weight {
+  font-size:29px;
+  font-weight:900
+}
+.catchcard .tag {
+  color:#ffe396;
+  font-size:15px;
+  letter-spacing:2px;
+  font-weight:bold
+}
+.catchcard .worth {
+  float:right;
+  color:#ffe096
+}
+.toast {
+  position:absolute;
+  left:435px;
+  top:114px;
+  max-width:640px;
+  padding:12px 20px;
+  background:#fff1b9;
+  color:#154653;
+  border-radius:10px;
+  font-size:17px;
+  font-weight:bold
+}
+.fight {
+  position:absolute;
+  left:435px;
+  bottom:33px;
+  width:515px;
+  padding:18px 23px
+}
+.fight h2 {
+  font-size:31px
+}
+.fight .behavior {
+  float:right;
+  color:#ffab8e
+}
+.meter {
+  height:26px;
+  background:linear-gradient(90deg,#6197a4 0 22%,#80d88e 22% 79%,#ff886b 79%);
+  border-radius:8px;
+  position:relative;
+  margin:12px 0 6px;
+  border:3px solid #e7e9c4
+}
+.needle {
+  position:absolute;
+  top:-8px;
+  bottom:-8px;
+  width:7px;
+  background:#fff9d9;
+  box-shadow:0 0 0 3px #103c4e;
+  border-radius:3px
+}
+.meter-labels {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  font-weight:bold
+}
+.progress {
+  height:7px;
+  background:#215b65;
+  border-radius:5px;
+  margin-top:11px
+}
+.progress i {
+  display:block;
+  height:100%;
+  background:#ffe192;
+  border-radius:5px
+}
+.castbar {
+  height:24px;
+  margin-top:12px;
+  background:#326774;
+  border:2px solid #d6f3d2;
+  position:relative;
+  border-radius:7px
+}
+.sweet {
+  position:absolute;
+  left:64%;
+  width:22%;
+  height:100%;
+  background:#ffd46e
+}
+.charge-fill {
+  height:100%;
+  background:#e0fff2aa;
+  border-right:5px solid white
+}
+.modal {
+  position:absolute;
+  left:55px;
+  top:119px;
+  width:1170px;
+  height:550px;
+  padding:24px 28px;
+  pointer-events:auto
+}
+.modal-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:16px
+}
+.modal-header p {
+  font-size:14px;
+  color:#b5ddd3;
+  margin-top:5px
+}
+.shop-columns {
+  display:grid;
+  grid-template-columns:1.05fr 1fr;
+  gap:27px
+}
+.rodrows {
+  display:grid;
+  gap:5px
+}
+.rodrow {
+  display:flex;
+  align-items:center;
+  text-align:left;
+  padding:7px 12px;
+  height:40px;
+  background:#12505d;
+  border:1px solid #448284
+}
+.rodrow .name {
+  font-size:16px;
+  min-width:172px
+}
+.rodrow .stats {
+  font-size:12px;
+  color:#c8e8de
+}
+.rodrow .price {
+  margin-left:auto;
+  font-size:15px;
+  color:#ffe195
+}
+.rodrow.active {
+  background:#2c7776;
+  border-color:#ffe49b
+}
+.islandgrid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px
+}
+.island {
+  height:107px;
+  text-align:left;
+  padding:10px 11px;
+  background:#135461;
+  position:relative
+}
+.island b {
+  display:block;
+  font-size:15px;
+  margin:6px 0
+}
+.island small {
+  font-size:11px;
+  color:#bde4d6
+}
+.island .price {
+  font-size:12px;
+  color:#ffe194
+}
+.island .islet {
+  display:block;
+  width:32px;
+  height:13px;
+  border-radius:70%;
+  background:#b2d885;
+  border:3px solid #ffe2a1
+}
+.baitrow {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:7px;
+  margin-top:15px
+}
+.baitrow button {
+  padding:9px 5px;
+  font-size:12px
+}
+.baitrow small {
+  font-size:10px;
+  display:block;
+  margin-top:5px
+}
+.selected {
+  outline:2px solid #ffe194
+}
+.shop-footer {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:15px
+}
+.shop-footer strong {
+  font-size:20px
+}
+.book-grid {
+  display:grid;
+  grid-template-columns:repeat(8,1fr);
+  gap:7px
+}
+.fishcard {
+  position:relative;
+  border:1px solid #528d9555;
+  border-top:3px solid var(--rarity);
+  border-radius:8px;
+  height:61px;
+  text-align:center;
+  background:#12505d;
+  padding:3px
+}
+.fishcard canvas {
+  position:static;
+  width:62px;
+  height:29px;
+  display:block;
+  margin:-1px auto -2px
+}
+.fishcard strong {
+  font-size:10px;
+  display:block;
+  white-space:nowrap
+}
+.fishcard small {
+  font-size:9px;
+  color:#b7dcd4
+}
+.fishcard.unknown {
+  background:#0a424e
+}
+.rarity-key {
+  display:flex;
+  gap:16px;
+  font-size:12px;
+  margin:10px 0
+}
+.book-footer {
+  display:flex;
+  gap:24px;
+  align-items:center;
+  margin-top:13px;
+  padding-top:12px;
+  border-top:1px solid #477e80
+}
+.book-footer strong {
+  font-size:23px
+}
+.book-footer p {
+  font-size:12px;
+  max-width:500px;
+  color:#c6e3d7
+}
+.start {
+  left:56px;
+  top:157px;
+  width:520px;
+  height:auto;
+  padding:31px
+}
+.start h1 {
+  font-size:82px
+}
+.start .intro {
+  font-size:20px;
+  color:#bee5d6;
+  margin:7px 0 22px
+}
+.steps {
+  display:grid;
+  gap:12px;
+  margin:20px 0
+}
+.steps p {
+  font-size:16px;
+  line-height:1.5
+}
+.steps b {
+  color:#ffe094
+}
+.start button {
+  font-size:23px;
+  width:100%;
+  margin-top:7px
+}
+.summary {
+  left:340px;
+  top:190px;
+  width:600px;
+  height:auto;
+  text-align:center;
+  padding:30px
+}
+.summary h2 {
+  font-size:49px
+}
+.summary .total {
+  font-size:64px;
+  color:#ffe094;
+  margin:15px
+}
+.summary p {
+  line-height:1.8;
+  color:#bce4d9
+}
+.summary button {
+  margin-top:20px;
+  font-size:20px
+}
+#announcer {
+  position:absolute;
+  width:1px;
+  height:1px;
+  overflow:hidden;
+  clip-path:inset(50%)
+}
+@media(prefers-reduced-motion:reduce) {
+  * {
+  transition:none!important
+}
+
+}
+
+
+
+/* Review pass one: keep every receipt and hint inside its panel. */
+.modal {
+  height:573px;
+  background:#083c4bfa
+}
+
+.rodrow {
+  height:37px
+}
+
+.book-grid {
+  gap:6px
+}
+
+.fishcard {
+  height:55px
+}
+
+.fishcard canvas {
+  height:24px;
+  width:54px
+}
+
+.book-footer {
+  margin-top:12px
+}
+
+.catchcard {
+  top:471px
+}
+
+.bottom .ledger {
+  min-width:460px;
+  height:76px;
+  padding:10px 20px
+}
+
+.bottom .ledger strong {
+  font-size:24px;
+  float:right;
+  margin-top:-3px
+}
+
+.bottom .ledger p {
+  margin-top:10px
+}
+
+.start,.summary {
+  height:auto
+}
+
+
+/* Island navigation is a connected chart, not an unrelated list of destinations. */
+.voyage-map {
+  position:relative;
+  background:#0a4656;
+  border:1px solid #498c8d;
+  border-radius:14px;
+  padding:7px
+}
+
+.route {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  opacity:.6
+}
+
+.islandgrid {
+  position:relative;
+  gap:7px
+}
+
+.island {
+  height:102px;
+  padding:5px 8px;
+  background:#135461dd;
+  border:1px solid #59938d55
+}
+
+.island svg {
+  display:block;
+  width:93px;
+  height:35px;
+  margin:auto
+}
+
+.island b {
+  margin:1px 0 3px;
+  font-size:14px
+}
+
+.island small {
+  font-size:10px
+}
+
+.map-number {
+  position:absolute;
+  left:9px;
+  top:7px;
+  color:#ffe59a;
+  font-size:16px;
+  font-weight:bold
+}
+
+.shop-footer button {
+  padding:12px 11px;
+  font-size:13px
+}
+
+.shop-footer {
+  gap:11px
+}
+
+.creel-list {
+  height:365px;
+  overflow:auto;
+  display:grid;
+  align-content:start;
+  gap:9px
+}
+
+.creel-row {
+  padding:13px 18px;
+  background:#145362;
+  border-left:5px solid;
+  display:grid;
+  grid-template-columns:2fr 1.3fr 1fr 1fr;
+  gap:15px;
+  align-items:center;
+  border-radius:7px
+}
+
+.creel-row span {
+  font-size:13px;
+  color:#bfe3da
+}
