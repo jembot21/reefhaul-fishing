@@ -13,6 +13,7 @@ import { indexScreen, paintIndex } from './fish-index.js';
 import { startScreen, pauseScreen, endScreen } from './screens.js';
 import { installInput } from './input.js';
 import { stage } from './shots.js';
+import { breakStreak } from './contracts.js';
 const params=new URLSearchParams(location.search),shot=params.get('shot');
 const s= {
   p:loadProgress(),rng:random(Number(params.get('seed'))||18391),sound:new SeaAudio(),menu:'start',phase:'ready',phaseTime:0,elapsed:0,spot:0,island:0,held:false,charge:0,quality:0,target: {
@@ -57,6 +58,11 @@ function restart() {
   s.p.earned=0;
   s.p.caught=0;
   s.p.casts=0;
+  s.p.streak=0;
+  s.p.dayValue=0;
+  s.p.quotaPaid=false;
+  s.p.contractReward=0;
+  s.frenzyUntil=0;
   s.elapsed=0;
   s.menu=null;
   s.phase='ready';
@@ -107,6 +113,7 @@ function action(a) {
     return;
   }
   if(a==='left'||a==='right') {
+    if(!s.menu&&s.phase==='fight')s.steer=a==='left'?-1:1;
     if(!s.menu&&s.phase==='ready')s.spot=(s.spot+(a==='left'?2:1))%3;
     return;
   }
@@ -124,6 +131,7 @@ function press() {
   s.held=true;
   if(s.phase==='ready'||s.phase==='catch')beginCharge(s);
   else if(s.phase==='wait') {
+    breakStreak(s);
     s.phase='ready';
     s.held=false;
     s.notify('Too soon! That was a nibble. Wait for !');

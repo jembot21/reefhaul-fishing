@@ -31,12 +31,12 @@ export function shopScreen(state) {
   const value = progress.creel.reduce((sum, fish) => sum + fish.value, 0);
   return `<section class="modal panel">
     <div class="modal-header">
-      <div><h2>The Tackle Shack</h2><p>Sell the haul. Build a better cast. Follow the reef.</p></div>
+      <div><h2>TACKLE SHACK <span class="gold-text">${money(progress.coins)} c</span></h2><p class="shop-headline">${progress.unlocked.length} / 6 ISLANDS UNLOCKED · 9 RODS</p></div>
       ${button('close', 'BACK TO WATER ×')}
     </div>
     <div class="shop-columns">
       <div>
-        <div class="eyebrow" style="margin-bottom:9px">9 RODS · EQUIP ANY OWNED ROD</div>
+        <div class="eyebrow" style="margin-bottom:9px">9 RODS · LUCK / REEL SPEED / KG</div>
         <div class="rodrows">${rods.map((rod, index) => rodRow(progress, rod, index)).join('')}</div>
         <p class="tiny muted" style="margin-top:9px">L = luck · × = reel speed · kg = comfortable weight limit<br>
         Higher rods reach deeper water, charge slower, and tame bigger fish.</p>

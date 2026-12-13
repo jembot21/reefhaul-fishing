@@ -21,7 +21,7 @@ export function indexScreen(state) {
   return `<section class="modal panel">
     <div class="modal-header">
       <div><h2>The Reef Register <span class="gold-text">${count} / 48</span></h2>
-      <p>Six waters. Forty-eight originals. Every silhouette has a story.</p></div>
+      <p>SPECIES DISCOVERED · 7 RARITY TIERS</p></div>
       ${button('close', 'BACK TO WATER ×')}
     </div>
     <div class="rarity-key">${tiers.map(tier =>

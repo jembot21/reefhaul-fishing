@@ -19,7 +19,7 @@ Run `node serve.ts`, then open the local address it prints. Requires Node 22+ an
 | Mouse / touch hold, then release | Charge and cast |
 | Mouse / Space press at **!** | Hook the real bite |
 | Mouse / Space hold, release | Reel, ease |
-| A / D or left / right | Walk along the pier and choose coral, wreck or weeds |
+| A / D or left / right | Choose structure on the pier; steer in fights (hold a direction) |
 | 1–6 | Sail to an island; purchase its boat route if affordable |
 | S | Dock shop: sell all, equip/buy rods, choose reusable bait |
 | B / Tab | Fish index |
@@ -31,6 +31,10 @@ Run `node serve.ts`, then open the local address it prints. Requires Node 22+ an
 Six-minute fishing days cycle Dawn → Noon → Dusk → Night. Calm, Breeze and Rain rotate every 40 seconds. Menus pause the fishing clock. An active encounter finishes before the day receipt; unsold fish sell automatically. “Finish day” also sells the creel. Coins, rods, routes, bait, the creel and discovery records save locally; a fresh visit starts a fresh clock on the current day.
 
 ## Real systems
+
+- **Reef Frenzy:** every third consecutive catch starts a 38-second window: half the bite wait and a 1.8-per-tier encounter-weight multiplier. It respects secret-fish gates. Nibble mistakes, missed bites and lost fish reset the streak. Each streak step adds 10% to the next catch's value, capped at 50%.
+- **Day contract:** land 900 coins of fish value on day one, then 450 more per day. Crossing the quota immediately awards one third of its value in coins, once per day. The catch HUD and day receipt show progress and the reward.
+- **Behaviour and steering:** every species is a surger, diver, circler or bulldog with a different rest/run cadence and pull. An 0.8-second anticipation tells you what comes next. A/D held in the indicated direction reduces surge tension and speeds retrieval; steering against it adds strain. Stamina measures remaining retrieval resistance.
 
 - **Casting:** an oscillating charge meter with a 64–86% sweet band. A good cast reaches selected structure. Better rods slow the charge and physically land farther into deep water.
 - **Bite reading:** fake nibble ticks and shallow dips precede a large splash, sound and exclamation. Early hooks spook the fish. Missed bites recover cleanly.

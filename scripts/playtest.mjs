@@ -8,13 +8,14 @@ const browser=join(base,'chrome-headless-shell-linux64/chrome-headless-shell');
 const profile=mkdtempSync('/tmp/reefhaul-playtest-');
 const server=spawn('node',['serve.ts'],{stdio:'ignore'});
 const port=9300+Math.floor(Math.random()*500);
-const child=spawn(browser,['--no-sandbox','--disable-gpu','--hide-scrollbars','--remote-debugging-port='+port,'--user-data-dir='+profile,'--window-size=1280,720','about:blank'],{stdio:'ignore'});
+const child=spawn(browser,['--no-sandbox','--disable-gpu','--disable-dev-shm-usage','--hide-scrollbars','--remote-debugging-port='+port,'--user-data-dir='+profile,'--window-size=1280,720','about:blank'],{stdio:['ignore','ignore','pipe']});
+let launchLog='';child.stderr.on('data',chunk=>{launchLog+=chunk;});
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let ws;
 try {
  let pages;
  for(let i=0;i<60;i++){try{pages=await(await fetch('http://127.0.0.1:'+port+'/json')).json();break;}catch{await sleep(100);}}
- assert.ok(pages?.length,'Chromium remote debugger ready');
+ assert.ok(pages?.length,'Chromium remote debugger ready: '+launchLog);
  for(let i=0;i<60;i++){
   try{const response=await fetch('http://127.0.0.1:8080/');if(response.ok)break;}catch{}
   await sleep(100);
@@ -59,12 +60,29 @@ try {
    catches.push({id:s.lastCatch.id,kg:s.lastCatch.kg,value:s.lastCatch.value,ticks});
   }
   const before=s.p.coins,worth=s.p.creel.reduce((n,f)=>n+f.value,0);
+  if(s.p.streak!==9||!s.p.quotaPaid||s.p.contractReward!==300)throw Error('Streak or quota reward');
+  const contracts=await import('./src/contracts.js'),fight=await import('./src/reel-fight.js');
+  const economy=await import('./src/economy.js');
+  const probe={p:economy.initialProgress(),elapsed:30,sound:{play(){}},notify(){}};
+  for(let i=0;i<9;i++)contracts.rewardLanding(probe,{value:100});
+  if(probe.p.coins!==300||probe.p.dayValue!==1200||probe.p.streak!==9)throw Error('Contract once-only accounting');
+  if(contracts.frenzyLeft(s)<=0)throw Error('Third-catch frenzy missing');
+  if(contracts.streakBonus(s)!==50)throw Error('Streak cap');
+  const biteModule=await import('./src/bite.js');
+  const rng=s.rng;s.rng=()=>.5;s.frenzyUntil=0;biteModule.waitForBite(s);const slow=s.wait;
+  s.frenzyUntil=s.elapsed+38;biteModule.waitForBite(s);if(s.wait!==slow/2)throw Error('Frenzy bite multiplier');s.rng=rng;
+  s.fish={id:6,kg:3,mutation:0,value:100};s.phase='fight';s.fightTime=4;s.tension=.5;s.progress=0;s.slack=0;s.held=false;s.steer=1;
+  fight.fight(s,.1);const correct=s.tension;
+  s.fightTime=4;s.tension=.5;s.steer=-1;fight.fight(s,.1);
+  if(s.tension<=correct)throw Error('Steering must affect tension');
+  s.phase='ready';
   d.action('shop');d.action('sell');
   if(s.p.coins!==before+worth||s.p.creel.length)throw Error('Sell accounting');
   d.action('rod:1');if(s.p.rod!==1)throw Error('First rod unaffordable');
   if(s.p.coins>=240){d.action('island:1');if(s.island!==1)throw Error('Sailing');}
   s.menu=null;s.phase='wait';s.phaseTime=1;d.press();d.release();
   if(s.phase!=='ready')throw Error('Nibble must spook');
+  if(s.p.streak!==0)throw Error('Miss must break streak');
   s.phase='ready';cast();d.step(1.6);if(s.phase!=='ready')throw Error('Missed bite recovery');
   s.phase='bite';d.press();s.tension=.95;s.behavior='SURGE';s.fightTime=4;s.held=true;d.step(.5);
   if(s.phase!=='ready')throw Error('Snap recovery');

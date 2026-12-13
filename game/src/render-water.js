@@ -45,6 +45,16 @@ export function drawWater(c,s,t) {
     ellipse(c,x,132+(i%2)*30,67,12,'#ffffe35c');
     ellipse(c,x+30,125+(i%2)*30,39,19,'#ffffe36b');
   }
+  // Three aerial-perspective layers drift at different parallax speeds.
+  for(let layer=0;layer<3;layer++) {
+    c.save();c.globalAlpha=.13+layer*.07;
+    const offset=Math.sin(t*.08)*layer*4;
+    for(let i=0;i<5;i++) {
+      const x=i*335-80+offset+layer*65,y=211+layer*5;
+      path(c,[['moveTo',x-190,y],['bezierCurveTo',x-110,y-10,x-80,y-110+layer*18,x-20,y-61],['quadraticCurveTo',x+31,y-118+layer*15,x+89,y-25],['lineTo',x+190,y],['closePath']],layer===0?'#247f99':'#176c83',null);
+    }
+    c.restore();
+  }
   // Distant sandbars establish a real horizon, with no UI over the hero water.
   for(let i=0; i<4; i++) {
     const x=100+i*350;
@@ -75,10 +85,25 @@ export function drawWater(c,s,t) {
   }
   const water=c.createLinearGradient(0,220,0,720);
   water.addColorStop(0,night?'#246684':island.sea);
-  water.addColorStop(.5,night?'#164e70':island.sea);
+  water.addColorStop(.35,night?'#164e70':'#16bdb8');
+  water.addColorStop(.72,night?'#103c66':island.deep);
   water.addColorStop(1,island.deep);
   c.fillStyle=water;
   c.fillRect(0,229,1280,491);
+  // Shafts widen through suspended reef particles; no baked image assets.
+  c.save();c.globalCompositeOperation='screen';
+  for(let i=0;i<7;i++) {
+    const x=440+i*149+Math.sin(t*.16+i)*12;
+    const light=c.createLinearGradient(x,229,x-150,710);
+    light.addColorStop(0,night?'#a8ceff16':'#ffffcc28');light.addColorStop(.6,'#a9ffe010');light.addColorStop(1,'#a9ffe000');
+    path(c,[['moveTo',x,229],['lineTo',x+29,229],['lineTo',x-40,720],['lineTo',x-215,720],['closePath']],light,null);
+  }
+  c.restore();
+  for(let i=0;i<110;i++) {
+    const x=(i*137.7+Math.sin(t*.2+i)*9)%1280,y=254+(i*53.9)%440;
+    ellipse(c,x,y,1+(i%3)*.4,.7,'#c8ffdf42');
+    if(i%9===0)path(c,[['moveTo',x-5,y],['lineTo',x+5,y],['moveTo',x,y-4],['lineTo',x,y+4]],null,'#d6ffdb88',1);
+  }
   // Shallow turquoise shelves, moving sun caustics and long quiet foam ribbons.
   ellipse(c,800,475,520,185,'#88f1cc25');
   ellipse(c,120,520,350,230,'#73eac742');

@@ -1,5 +1,5 @@
 // REEFHAUL packaging entry. No game build, network or generated timestamps.
-// Static gameplay sources and the four real-browser photographs are the artifact.
+// V2: static frenzy, contract and steering systems plus four browser exhibitions.
 import { cpSync, mkdirSync, writeFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,7 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+// Ordered V2 scenes: frenzy landing, telegraphed fight, progression, collection.
 // Refuse an accidental stale cover or fifth image before copying the entry.
 const images = readdirSync(join(here, 'screenshots')).filter(name => !name.startsWith('.')).sort();
 const expected = ['1-cover.jpg', '2-fight.jpg', '3-shop.jpg', '4-index.jpg'];

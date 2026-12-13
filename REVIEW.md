@@ -1,5 +1,17 @@
 # REEFHAUL review record
 
+## V2 revision — browser review rounds
+
+Round 1: inspected all four real Chromium frames. The counted catch and day receipt remained visible and the clipped landscape caption was replaced by a HUD receipt. Frenzy, streak and quota were real and visible, but their first left-hand layout obscured the fisher. Fight tension/stamina/tell were large, but the panel hid the underwater shadow. Index footer pressed against the panel edge. Shop headlines were legible; detailed stats remained necessarily small. Fixed by moving frenzy above the water, quota below the pier and streak to the top right, removing the duplicate catch controls and fight side panels, raising the fight target, reducing the hard light-shaft opacity, and tightening index rows.
+
+Round 2: inspected all four captures again. Fisher, taut line, fish, counted receipt and today's worth now read together. Fight has 84% tension, 36% stamina and a large direction-specific tell, with the splash above the panel. Shop has 2,480 coins and 3/6 islands as headline numbers. Index has 27/48, the complete grid and an enclosed ledger. Remaining issues: streak text crossed foliage; underwater fight shadow too faint. Fixed with a pale streak backing and larger, stronger shadow. Also moved the live non-catch quota away from controls and made staged daily value agree with sold-plus-creel accounting. Re-captured all four final scenes.
+
+V2 systems: 38-second third-catch frenzy (2× bite rate and tier-weighted rarity), capped next-catch streak bonus, once-per-day quota payout, species-specific fight cadence/pull, directional steering, stamina, layered island parallax, depth gradient, light shafts, particles and fish liveries. These are used in ordinary play as well as exhibits. No rival race was added. The art remains stylized Canvas illustration; the full 48-card index still needs small labels. No new external rival-judge result is claimed.
+
+Final V2 evidence: inspected all four final captures after the second fix pass. All four JPEGs remain under 256 KiB, including the detailed index. Nine full browser catches sold for 1,578 coins; quota paid 300, a rod and route were purchased, and all failure/restart/save paths recovered. Added explicit assertions for frenzy wait halving, streak cap/reset, directional tension effects and a once-only contract payout. The whole-species simulation lands all 48 with final gear; 100 reading bots win versus zero random or always-held wins. Starter encounters range 13.7–48.77 seconds depending on weight and behaviour. Some CDP browser launches intermittently failed before game navigation; successful runs had no game exceptions. Static verification confirms offline sources, permissions and two byte-identical dossiers. Vendor files are unchanged.
+
+Commit blocker: the checkout remains on main, but this session mounts .git read-only. The authorized git add/commit attempt failed while creating .git/index.lock, before staging. The V2 working files and screenshots are complete and preserved, but no V2 commit was created. No push or submission occurred.
+
 The owner requested self-review against four priorities: a complete visible fishing loop, depth, feel, and original tropical presentation. The final four images are real 1280×720 headless Chromium renders, not illustrations substituted for gameplay. The deterministic exhibitions use the same renderer, fish data, inventory transactions and UI as play. They never write staged progress to storage.
 
 ## Capture / fix round 1

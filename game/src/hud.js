@@ -1,6 +1,14 @@
 import { islands, dayTime, weatherAt } from './islands.js';
 import { rods, baits, describeFish } from './economy.js';
 import { species, tiers, mutations } from './species.js';
+import { frenzyLeft, streakBonus, quotaFor } from './contracts.js';
+import { fightTell } from './reel-fight.js';
+
+function expedition(s) {
+  if(s.phase==='fight')return '';
+  const left=frenzyLeft(s),quota=quotaFor(s.p.day),value=s.p.dayValue||0;
+  return `<aside class="expedition"><div class="frenzy ${left?'live':''}"><b>${left?'REEF FRENZY · '+Math.ceil(left)+'s':'BUILD YOUR STREAK'}</b><span>${left?'2× BITES · RARE ODDS ↑':'3 clean catches trigger a frenzy'}</span></div><div class="streak">${s.p.streak||0} STREAK <b>+${streakBonus(s)}% NEXT</b></div><div class="quota ${s.phase==='catch'?'':'fishing-quota'}"><b>${s.p.quotaPaid?'CONTRACT WON':'DAY CONTRACT'} · ${money(value)} / ${money(quota)}</b><div class="progress"><i style="width:${Math.min(100,value/quota*100)}%"></i></div><span>${s.p.quotaPaid?'+'+s.p.contractReward+' coins awarded':'Land '+money(quota)+' in fish · reward '+Math.round(quota/3)+' coins'}</span></div></aside>`;
+}
 
 export const money = value => value.toLocaleString('en-US');
 export const button = (action, label, className = '') =>
@@ -68,7 +76,7 @@ function catchCard(state) {
   const fish = species[catchInfo.id];
   const mutation = mutations[catchInfo.mutation];
   return `<section class="catchcard panel">
-    <div class="tag">${tiers[fish.tier].name.toUpperCase()} / ${mutation.name.toUpperCase()} · ${mutation.multiplier}×</div>
+    <div class="tag">✓ IN THE CREEL · ${tiers[fish.tier].name.toUpperCase()} / ${mutation.name.toUpperCase()}</div>
     <h2>${describeFish(catchInfo)}</h2>
     <div class="weight">${catchInfo.kg.toFixed(2)} kg
       <span class="worth">${money(catchInfo.value)} coins</span>
@@ -86,9 +94,9 @@ function fightHud(state) {
     <h2>${Math.round(state.tension * 100)}% <span class="behavior">${state.behavior}</span></h2>
     <div class="meter"><i class="needle" style="left:${state.tension * 100}%"></i></div>
     <div class="meter-labels"><span>SLACK / REEL</span><span>SAFE</span><span>SNAP / EASE</span></div>
-    <p style="margin-top:10px;font-weight:bold">${advice}</p>
+    <p class="tell">${fightTell(state)}</p><p class="steering">${advice} · A / D STEER</p>
     <div class="progress"><i style="width:${Math.min(100, state.progress * 100)}%"></i></div>
-    <p class="tiny muted">${Math.round(state.progress * 100)}% landed · ${state.slack > 0 ? 'Slack danger!' : 'Read its next move'}</p>
+    <div class="stamina-label">FISH STAMINA <b>${Math.max(0,Math.round((1-state.progress)*100))}%</b></div><div class="stamina"><i style="width:${Math.max(0,(1-state.progress)*100)}%"></i></div>
   </section>`;
 }
 
@@ -99,8 +107,8 @@ export function hud(state) {
   const receipt = state.phase === 'fight' ? '' : ledger(state);
   const toast = state.toast && state.toastTime > 0 && !state.shot
     ? `<div class="toast">${state.toast}</div>` : '';
-  return header(state) + rodHud(state) +
-    `<div class="bottom">${controls(state)}${receipt}</div>` +
+  return header(state) + rodHud(state) + expedition(state) +
+    `<div class="bottom">${['fight','catch'].includes(state.phase)?'':controls(state)}${receipt}</div>` +
     catchBanner + fight + toast;
 }
 

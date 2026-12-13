@@ -70,7 +70,7 @@ const rows=[
 ['Last Meridian',6,'long','#d6f9f5',28,55,'stars']
 ];
 export const species=rows.map((r,id)=>( {
-  id,name:r[0],tier:r[1],shape:r[2],color:r[3],min:r[4],max:r[5],pattern:r[6],island:Math.floor(id/8),time:['Dawn','Noon','Dusk','Night'][id%4],weather:['Calm','Breeze','Rain'][id%3],habitat:['Coral head','Wreck','Weed bed'][id%3]
+  id,name:r[0],tier:r[1],shape:r[2],color:r[3],min:r[4],max:r[5],pattern:r[6],behavior:['surger','diver','circler','bulldog'][id%4],island:Math.floor(id/8),time:['Dawn','Noon','Dusk','Night'][id%4],weather:['Calm','Breeze','Rain'][id%3],habitat:['Coral head','Wreck','Weed bed'][id%3]
 }));
 export const mutations=[
 {

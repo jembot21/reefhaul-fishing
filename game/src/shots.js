@@ -27,9 +27,19 @@ export function stage(s,name) {
   recordCatch(s, {
     id:6,kg:5.84,mutation:1,value:529
   });
+  s.p.coins=2480;
+  s.p.earned=1860;
+  s.p.streak=4;
+  s.p.dayValue=s.p.earned-300+s.p.creel.reduce((sum,f)=>sum+f.value,0);
+  s.p.quotaPaid=true;
+  s.p.contractReward=300;
+  s.p.lifetime=12480;
+  s.p.caught=s.p.creel.length+8;
+  s.frenzyUntil=s.elapsed+27;
   if(name==='fight') {
     s.island=3;
-    s.elapsed=95;
+    s.elapsed=295;
+    s.frenzyUntil=0;
     s.phase='fight';
     s.fish= {
       id:30,kg:21.6,mutation:0,value:3200
@@ -37,7 +47,7 @@ export function stage(s,name) {
     s.behavior='SURGE';
     s.tension=.84;
     s.target= {
-      x:840,y:405
+      x:900,y:337
     };
   }
   if(name==='shop')s.menu='shop';

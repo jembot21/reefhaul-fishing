@@ -68,12 +68,12 @@ export function render(c,s,t) {
       c.font='900 26px sans-serif';
       c.textAlign='center';
       c.fillStyle='#fff8cb';
-      c.fillText('IN THE CREEL!',827,220);
+      // Landing receipt is in the HUD, above all landscape layers.
     }
     else {
       if(s.phase==='fight') {
         const f=species[s.fish.id];
-        drawFish(c,f,x+10,y+32,100,s.fish.mutation,.13,true);
+        drawFish(c,f,x+35,y+32,168,s.fish.mutation,.13,true);
         if(s.behavior==='SURGE')splash(c,x,y,t);
       }
       const dip=s.phase==='bite'?16:s.phase==='wait'?Math.pow(Math.max(0,Math.sin(s.phaseTime*7)),14)*9:0;

@@ -26,6 +26,7 @@ export function installInput(s,act,press,release) {
     if(/^Digit[1-6]$/.test(e.code))act('island:'+(+e.code.at(-1)-1));
   });
   document.addEventListener('keyup',e=> {
+    if(['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(e.code))s.steer=0;
     if(e.code==='Space')release();
   });
   main.addEventListener('pointerdown',e=> {

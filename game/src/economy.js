@@ -1,5 +1,6 @@
 import { species, mutations } from './species.js';
 import { islands } from './islands.js';
+import { rewardLanding } from './contracts.js';
 export const rods=[
 {
   name:'Bamboo Buddy',price:0,luck:0,speed:1,max:5,cast:1,charge:1
@@ -46,10 +47,11 @@ export const baits=[
 export function initialProgress() {
   return  {
     coins:0,rod:0,owned:[0],unlocked:[0],bait:0,creel:[],book: {
-    },lifetime:0,day:1,earned:0,caught:0,casts:0
+    },lifetime:0,day:1,earned:0,caught:0,casts:0,streak:0,dayValue:0,quotaPaid:false,contractReward:0
   };
 }
 export function recordCatch(s,fish) {
+  rewardLanding(s,fish);
   s.p.creel.push( {
     ...fish
   });
