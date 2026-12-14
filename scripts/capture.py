@@ -27,8 +27,8 @@ try:
         processes.run(command, check=True, stdout=processes.DEVNULL, stderr=processes.PIPE)
         frame = Raster.open(photograph).convert('RGB')
         delivery = Path('screenshots') / f'{ordinal}-{scene_name}.jpg'
-        frame.save(delivery, format='JPEG', quality=88, optimize=True, subsampling=0)
-        frame.save(evidence_directory / delivery.name, format='JPEG', quality=88, optimize=True, subsampling=0)
+        frame.save(delivery, format='JPEG', quality=82, optimize=True, subsampling=0)
+        frame.save(evidence_directory / delivery.name, format='JPEG', quality=82, optimize=True, subsampling=0)
         print(f'{delivery}: {frame.width}x{frame.height}, {delivery.stat().st_size} bytes')
 finally:
     preview.terminate()

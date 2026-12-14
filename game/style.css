@@ -230,6 +230,48 @@ button:disabled { opacity: 0.55; cursor: default; }
 .stamina-label { display: flex; justify-content: space-between; margin-block-start: 10px; font-size: 20px; font-weight: 900; }
 .stamina { block-size: 20px; margin-block-start: 5px; overflow: hidden; background-color: #164b5a; border-radius: 6px; }
 .stamina i { display: block; block-size: 100%; background: linear-gradient(90deg, #55cdc5, #b4f8bf); }
+.boss-expedition .frenzy { inset-inline-start: 393px; inset-block-start: 112px; inline-size: 440px; padding: 11px 18px; }
+.boss-expedition .frenzy b { font-size: 36px; }
+.boss-expedition .streak { inset-inline-end: 340px; inset-block-start: 116px; font-size: 25px; }
+.boss-expedition .quota { inset-inline-start: 393px; inset-block-start: 190px; inset-block-end: auto; inline-size: 440px; padding: 9px 14px; }
+.boss-expedition .quota b { font-size: 19px; }
+.boss-expedition .quota span { display: none; }
+.boss-expedition .quota .progress { block-size: 10px; margin-block-start: 6px; }
+.daily-panels { position: absolute; inset: 194px 26px auto auto; inline-size: 282px; display: grid; gap: 10px; }
+.race-panel, .quest-panel { padding: 11px 14px; border-radius: 14px; background-color: #073849f2; text-shadow: 0 2px #062d3b; }
+.race-panel h3 { font-size: 23px; margin: 2px 0 6px; }
+.race-panel h3 i { color: #ffd986; font-size: 16px; }
+.race-row { position: relative; display: flex; align-items: center; gap: 8px; height: 25px; border-radius: 4px; overflow: hidden; }
+.race-row b { z-index: 1; font-size: 20px; min-width: 61px; }
+.race-row span { z-index: 1; font-size: 12px; font-weight: 900; }
+.race-row i { position: absolute; inset: 2px auto 2px 0; background: #2eae97a8; border-radius: 4px; }
+.race-row.rival i { background: #d98557a8; }
+.race-panel p { display: flex; justify-content: space-between; gap: 4px; margin-block-start: 4px; color: #c3e6dd; font-size: 10px; font-weight: 900; }
+.race-panel p b { color: #ffdc88; }
+.quest-panel { padding-block-end: 8px; }
+.quest { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; min-height: 27px; border-top: 1px solid #a4ddce35; font-size: 14px; font-weight: 900; }
+.quest:first-of-type { margin-block-start: 4px; }
+.quest b { color: #fff0b7; font-size: 17px; }
+.quest small { color: #9fd3c7; font-size: 11px; }
+.boss-name { display: block; font-size: 22px; color: #ffe7aa; letter-spacing: .3px; text-shadow: 0 2px #6b3e37; }
+.boss-health { position: relative; height: 14px; margin: 3px 0; border: 2px solid #fff1ca; border-radius: 7px; background: #143f54; }
+.boss-health i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg,#ef6c51,#ffc85b); }
+.boss-health b { position: absolute; top: -4px; width: 3px; height: 15px; background: white; font-size: 0; }
+.boss-phase { display: flex; justify-content: space-between; color: #ffcf78; font-size: 15px; font-weight: 1000; }
+.boss-phase span { color: #ff9580; }
+.boss-fight { inset-inline-start: 330px; inset-inline-end: auto; inset-block-end: 20px; inline-size: 610px; padding: 10px 16px; }
+.boss-fight h2 { font-size: 42px; }
+.boss-fight .eyebrow { font-size: 17px; }
+.boss-fight .meter { height: 32px; margin: 5px 0 3px; }
+.boss-fight .meter-labels { font-size: 11px; }
+.boss-fight .tell { font-size: 26px; margin: 5px 0 2px; }
+.boss-fight .steering { font-size: 16px; }
+.boss-fight .stamina-label { margin-block-start: 4px; font-size: 17px; }
+.boss-fight .stamina { height: 15px; margin-block-start: 3px; }
+.boss-ledger { position: absolute; inset: auto auto 26px 27px; inline-size: 270px; min-inline-size: 0; height: 78px; padding: 9px 13px; }
+.boss-ledger strong { float: none; margin: 1px 0 0; font-size: 26px; line-height: 26px; }
+.boss-ledger p { margin-block-start: 2px; font-size: 11px; }
+.boss-controls { position: absolute; left: 27px; bottom: 14px; color: #fff1c5; font-size: 11px; font-weight: 1000; letter-spacing: .6px; text-shadow: 0 2px #063546; }
 .castbar { position: relative; block-size: 24px; margin-block-start: 12px; background-color: #326774; border: 2px solid #d6f3d2; border-radius: 7px; }
 .sweet { position: absolute; inset-inline-start: 64%; inline-size: 22%; block-size: 100%; background-color: #ffd46e; }
 .charge-fill { block-size: 100%; background-color: #e0fff2aa; border-inline-end: 5px solid white; }

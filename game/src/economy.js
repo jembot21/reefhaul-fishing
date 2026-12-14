@@ -2,6 +2,7 @@
 import { species as residents, mutations as finishes } from './species.js';
 import { islands as routes } from './islands.js';
 import { rewardLanding as applyContract } from './contracts.js';
+import { questLanding } from './day-race.js';
 
 // Columns: name, supported kg, price, retrieval, luck, reach, charge cadence.
 const tackleRows = [
@@ -32,12 +33,16 @@ export function initialProgress() {
 }
 
 export function recordCatch(session, landing) {
+  if (landing.boss) landing.value = Math.round(landing.value * 1.8);
   applyContract(session, landing);
+  landing.tier = residents[landing.id].tier;
   session.p.creel.push({ ...landing });
   const previous = session.p.book[landing.id] || { count: 0, best: 0 };
   session.p.book[landing.id] = { count: previous.count + 1, best: Math.max(previous.best, landing.kg) };
   session.p.caught += 1;
+  session.cleanStreak = (session.cleanStreak || 0) + 1;
   session.lastCatch = landing;
+  questLanding(session, landing);
   session.save();
 }
 
@@ -80,10 +85,12 @@ export function travel(session, destination) {
     session.p.coins -= route.price; session.p.unlocked.push(destination);
   }
   Object.assign(session, { island: destination, phase: 'ready', menu: null, held: false, steer: 0 });
+  session.fish = null;
   session.notify(`Arrived at ${route.name}`); session.save(); return true;
 }
 
 export function describeFish(landing) {
+  if (landing.boss) return 'OLD PAPAYA · THE REEF KING';
   const prefix = landing.mutation ? `${finishes[landing.mutation].name} ` : '';
   return prefix + residents[landing.id].name;
 }

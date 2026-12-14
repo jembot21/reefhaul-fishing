@@ -71,6 +71,38 @@ async function exerciseGame() {
   Object.assign(run, { fightTime: 4, tension: 0.5, steer: -1 }); encounterRules.fight(run, 0.1);
   requireThat(run.tension > correctSteeringTension, 'Steering must change physical line tension');
 
+  const raceAndQuests = await import('./src/day-race.js');
+  const checklist = { p: transactions.initialProgress(), elapsed: 0, notify() {}, save() {} };
+  raceAndQuests.resetDay(checklist);
+  for (let catchNumber = 0; catchNumber < 8; catchNumber += 1) {
+    checklist.cleanStreak += 1;
+    raceAndQuests.questLanding(checklist, { tier: 0 });
+  }
+  for (let rareCatch = 0; rareCatch < 3; rareCatch += 1) raceAndQuests.questLanding(checklist, { tier: 4 });
+  requireThat(checklist.dayQuests.every(quest => quest.paid), 'Daily fish, clean streak and rarity quests pay once');
+  checklist.elapsed = 220; raceAndQuests.advanceRival(checklist);
+  requireThat(checklist.dayRace.catches > 0 && checklist.dayRace.last !== 'Waiting on a bite', 'Rival catches accrue on the day clock');
+  checklist.p.earned = checklist.dayRace.coins + 1; const rivalPurse = raceAndQuests.racePurse(checklist);
+  requireThat(rivalPurse === checklist.dayRace.purse && raceAndQuests.racePurse(checklist) === 0, 'Winning the day pays the purse once');
+
+  run.rng = () => 0; run.frenzyUntil = run.elapsed + 38;
+  encounterRules.hook(run);
+  requireThat(run.fish.boss && run.fish.name === 'OLD PAPAYA' && run.bossPhase === 1, 'Frenzy can hook the phase-one Reef King');
+  const surgeCounts = [1, 2, 3].map(phase => {
+    let count = 0, previous = '';
+    for (let moment = 0; moment < 30; moment += 0.1) {
+      const behavior = encounterRules.behaviorAt(moment, 30, phase, true);
+      if (behavior === 'SURGE' && previous !== 'SURGE') count += 1;
+      previous = behavior;
+    }
+    return count;
+  });
+  requireThat(surgeCounts[0] < surgeCounts[1] && surgeCounts[1] < surgeCounts[2], 'Each boss phase increases its surge frequency');
+  const driftStart = run.underwaterX; run.p.rod = 8;
+  Object.assign(run, { phase: 'fight', fish: { id: 30, boss: true, tier: 5, kg: 31.8, mutation: 0, value: 3200 }, fightTime: 1, tension: 0.45, progress: 0, bossProgress: 0, bossPhase: 1, slack: 0, held: false, steer: -1, underwaterX: 152 });
+  encounterRules.fight(run, 0.25);
+  requireThat(run.underwaterX < 152 && run.depth > 17, 'A/D moves the live underwater fish and depth');
+
   const balanceBefore = run.p.coins;
   const basketValue = run.p.creel.reduce((sum, fish) => sum + fish.value, 0);
   run.phase = 'ready'; driver.action('shop'); driver.action('sell');

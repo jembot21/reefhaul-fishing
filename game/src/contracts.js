@@ -4,6 +4,8 @@ export function streakBonus(session) { return Math.min((session.p.streak || 0) *
 export function frenzyLeft(session) { return Math.max((session.frenzyUntil || 0) - session.elapsed, 0); }
 export function breakStreak(session) {
   session.p.streak = 0;
+  session.cleanStreak = 0;
+  for (const quest of session.dayQuests || []) if (quest.key === 'clean' && !quest.paid) quest.progress = 0;
   session.save();
 }
 

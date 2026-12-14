@@ -15,6 +15,7 @@ import { indexScreen, paintIndex } from './fish-index.js';
 import { startScreen, pauseScreen, endScreen } from './screens.js';
 import { installInput as connectControls } from './input.js';
 import { stage as exhibit } from './shots.js';
+import { advanceRival, racePurse, resetDay } from './day-race.js';
 
 const query = new URLSearchParams(window.location.search);
 const session = {
@@ -36,6 +37,7 @@ session.save = () => {
   if (!session.shot && !persist(session.p)) session.notify('Storage unavailable · keep this tab open');
 };
 if (query.has('shot')) exhibit(session, query.get('shot'));
+if (!session.dayRace) resetDay(session);
 
 const menuViews = {
   start: startScreen, shop: shopScreen, creel: creelScreen,
@@ -60,12 +62,13 @@ function redrawInterface() {
 }
 
 function beginNextDay() {
-  if (session.menu !== 'end') sellBasket(session);
+  if (session.menu !== 'end') { sellBasket(session); racePurse(session); }
   Object.assign(session.p, {
     day: session.p.day + 1, earned: 0, caught: 0, casts: 0,
     streak: 0, dayValue: 0, quotaPaid: false, contractReward: 0
   });
   Object.assign(session, { frenzyUntil: 0, elapsed: 0, menu: null, phase: 'ready', held: false, steer: 0 });
+  resetDay(session);
   session.save();
 }
 
@@ -132,6 +135,7 @@ const encounters = new Set(['fight', 'bite', 'flight', 'wait', 'catch']);
 function advance(seconds) {
   if (session.menu || session.shot) return;
   session.elapsed = Math.min(360, session.elapsed + seconds);
+  advanceRival(session);
   session.phaseTime += seconds;
   session.toastTime -= seconds;
   session.sound.update(seconds);
@@ -142,7 +146,9 @@ function advance(seconds) {
   if (session.phase === 'catch' && session.phaseTime > 5) { session.phase = 'ready'; session.phaseTime = 0; }
   if (session.elapsed >= 360 && !encounters.has(session.phase)) {
     sellBasket(session);
+    const purse = racePurse(session);
     Object.assign(session, { phase: 'ready', menu: 'end', held: false, steer: 0 });
+    if (purse) session.notify(`Day won · ${session.dayRace.rival} beaten · +${purse} coins`);
   }
 }
 

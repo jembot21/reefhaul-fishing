@@ -20,8 +20,16 @@ V2 followed the owner's rival comparisons: depth, feel and atmospheric separatio
 
 In V2 capture round one, expedition panels covered the angler, the fight panel hid the shadow and the index footer pressed its edge. Repositioning frenzy above the cast, quota below the pier, streak at top right, and moving the fight target restored the important scene elements. Round two showed the complete fishing proof, large tension/stamina/tell signals and readable headline totals. A pale streak backing, larger shadow and consistent daily-value accounting addressed the remaining findings. Those are the V3 visual regression targets.
 
+## V4 delivery
+
+The cover and fight now stage the live three-phase Old Papaya fight, with a striped giant, phase-marked stamina, intensifying surge rhythm, live tension and a waterline inset. The inset tracks the steered fish around coral and wreck hazards; proximity raises the same tension value used by the fight. Nara's catches accrue on the day clock, a winning haul pays the displayed purse at day end, and fish landings update three paid-once daily quests.
+
+Three capture rounds were reviewed. The first revealed a low-contrast boss and the second showed the patterned fish but let the contract card cross its name. The final composition moves the name into a backed label, separates the contract bar, and keeps the rival, quests, inset, worth, catch count and controls visible in the same frame. The fight view enlarges the same fish, tells and meters. Shop and register compositions remain unchanged. Final JPEGs are 230,579; 231,060; 179,346; and 213,098 bytes before the last splash adjustment.
+
+The browser playtest covers a frenzy boss hook, phase-by-phase surge frequency, steering-driven inset position and depth, all three quest completions, timed rival catches, and a once-only winning purse alongside the existing nine-catch, purchase, recovery, persistence and secret-gate flow. The catalog simulation still lands all 48 maximum-weight residents on top gear; the reading controller wins 100/100 trials against zero for random or continuous reeling. The final two packaging runs must still match before handoff.
+
 ## Known limits
 
-The art deliberately remains stylized Canvas illustration. Forty-eight simultaneous index cards require small individual names and best-weight labels; the large 27/48 exhibition total carries the thumbnail. Destinations share a pier and three structure locations while palettes, landmarks and encounter tables vary. There is no rival race. Audio balance still benefits from human listening; no physical-phone test or new external rival judging is asserted.
+The art deliberately remains stylized Canvas illustration. Forty-eight simultaneous index cards require small individual names and best-weight labels; the large 27/48 exhibition total carries the thumbnail. Destinations share a pier and three structure locations while palettes, landmarks and encounter tables vary. Audio balance still benefits from human listening; no physical-phone test or new external rival judging is asserted.
 
 Earlier browser evidence covered nine complete catches, purchases, all four encounter failure recoveries, day end/restart, persistence and 864 secret-gate combinations. The full-catalog integrator test showed all species landable on final gear and reading superior to random or continuous reeling. The V2 commit attempt was blocked by a read-only .git mount; the current session will attempt its own commit after verification. Nothing is pushed or submitted.

@@ -4,6 +4,7 @@ import { dayTime, weatherAt, islands as waters, habitats as structures } from '.
 import { rods as tackle, baits as lures } from './economy.js';
 import { weighted as lottery } from './rng.js';
 import { frenzyLeft, breakStreak } from './contracts.js';
+import { reefKing } from './boss.js';
 
 export function eligible(session) {
   const period = dayTime(session.elapsed), weather = weatherAt(session.elapsed, session.p.day);
@@ -15,6 +16,7 @@ export function chooseFish(session) {
   const rod = tackle[session.p.rod], lure = lures[session.p.bait];
   const period = dayTime(session.elapsed), weather = weatherAt(session.elapsed, session.p.day);
   const frenzy = frenzyLeft(session) > 0;
+  if (frenzy && session.rng() < 0.14) return { ...reefKing, mutation: 0 };
   const resident = lottery(eligible(session), candidate => {
     const rarityWeight = 0.34 ** (candidate.tier - waters[session.island].floor);
     const castWeight = 1 + candidate.tier * (session.quality * 0.85 + rod.luck / 35);

@@ -30,9 +30,10 @@ function coralFan(brush, left, ground, pigment, magnification = 1) {
 }
 
 function skyAndDistance(brush, session, clock, palette, darkness) {
+  const legendary = session.fish?.boss || session.shot === 'cover' || session.shot === 'fight';
   const skyWash = brush.createLinearGradient(0, 0, 0, 240);
-  skyWash.addColorStop(0, darkness ? '#182d58' : dayTime(session.elapsed) === 'Dusk' ? '#f2a490' : '#76d9ec');
-  skyWash.addColorStop(1, darkness ? '#5b7894' : '#e1f6db');
+  skyWash.addColorStop(0, darkness ? '#182d58' : legendary ? '#49334f' : dayTime(session.elapsed) === 'Dusk' ? '#f2a490' : '#76d9ec');
+  skyWash.addColorStop(1, darkness ? '#5b7894' : legendary ? '#ffb55f' : '#e1f6db');
   brush.fillStyle = skyWash; brush.fillRect(0, 0, 1280, 240);
   oval(brush, 1050, 126, 43, 43, darkness ? '#fff4d1' : '#fff3a1');
   oval(brush, 1050, 126, 58, 58, darkness ? '#fff4d111' : '#fff8c522');
@@ -40,6 +41,16 @@ function skyAndDistance(brush, session, clock, palette, darkness) {
     const left = 150 + cloud * 240, altitude = (cloud % 2) * 30;
     oval(brush, left, 132 + altitude, 67, 12, '#ffffe35c');
     oval(brush, left + 30, 125 + altitude, 39, 19, '#ffffe36b');
+  }
+  if (legendary) {
+    brush.save(); brush.globalCompositeOperation = 'screen'; brush.globalAlpha = 0.5;
+    for (let ray = 0; ray < 7; ray += 1) {
+      const left = 1025 - ray * 55;
+      const beam = brush.createLinearGradient(left, 100, left - 130, 245);
+      beam.addColorStop(0, '#fff4c760'); beam.addColorStop(1, '#ffe1ad00');
+      curve(brush, [['moveTo', left - 8, 104], ['lineTo', left + 9, 104], ['lineTo', left - 100, 239], ['lineTo', left - 155, 239], ['closePath']], beam, null);
+    }
+    brush.restore();
   }
   // Atmospheric layers move less than the foreground vegetation.
   for (let depth = 0; depth < 3; depth += 1) {
